@@ -997,45 +997,6 @@ a.feed-item:hover .t { color: var(--white); }
       </div>
     </section>
 
-    <!-- Latest tools -->
-    <section class="h-sec" id="latest" data-sec="Latest tools">
-      <div class="h-head">
-        <div><h2>Just added to the hub</h2><p>The newest tools from the ecosystem directory.</p></div>
-        <a class="h-more" href="/#tools">Browse all <span id="tool-total-2"></span> tools <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
-      </div>
-      <div class="latest" id="latest-tools">
-        <div class="card card-skel"></div><div class="card card-skel"></div><div class="card card-skel"></div>
-      </div>
-    </section>
-
-    <!-- AI-native -->
-    <section class="h-sec" id="ai-native" data-sec="Build with AI">
-      <div class="h-head">
-        <div><h2>Give your AI assistant real Canton knowledge</h2><p>Open-source tools from the Canton Foundation for Claude, Cursor, Codex and other coding assistants.</p></div>
-      </div>
-      <div class="ai-tools">
-        <div class="h-card lift ai-tool">
-          <h3>Canton MCP server</h3>
-          <p>Answers Canton and Daml questions inside your editor, reviews your code, and guides you based on the stack you're coming from.</p>
-          <div class="try"><span>Try asking</span>I'm a Solidity dev, how do I start building on Canton?</div>
-          <div class="cmd"><code>npx @canton-network-devs/canton-mcp-server install</code><button type="button" data-copy="npx @canton-network-devs/canton-mcp-server install">Copy</button></div>
-          <div class="links"><a href="https://github.com/canton-network-devs/Build-on-Canton-MCP" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-        <div class="h-card lift ai-tool">
-          <h3>CF Daml Skill</h3>
-          <p>Teaches your assistant to write correct Daml: catches authorization errors, knows the Canton 3.5 to 3.7 specifics, and reviews code against proven patterns.</p>
-          <div class="cmd"><code>npx @canton-network-devs/cf-daml-skill</code><button type="button" data-copy="npx @canton-network-devs/cf-daml-skill">Copy</button></div>
-          <div class="links"><a href="https://github.com/canton-network-devs/CF-Daml-Skill" target="_blank" rel="noopener">GitHub</a></div>
-        </div>
-        <div class="h-card lift ai-tool">
-          <h3>llms.txt</h3>
-          <p>Plain-text indexes an assistant can read in one fetch: every tool on this hub, and every page of the Canton Network docs.</p>
-          <div class="cmd"><code>curl https://dev-hub.canton.foundation/llms.txt</code><button type="button" data-copy="curl https://dev-hub.canton.foundation/llms.txt">Copy</button></div>
-          <div class="links"><a href="/llms.txt" target="_blank" rel="noopener">Dev Hub llms.txt</a><a href="https://docs.canton.network/llms.txt" target="_blank" rel="noopener">Docs llms.txt</a></div>
-        </div>
-      </div>
-    </section>
-
     <!-- Use cases -->
     <section class="h-sec" id="ideas" data-sec="What to build">
       <div class="h-head">
@@ -1094,6 +1055,34 @@ a.feed-item:hover .t { color: var(--white); }
       </div>
     </section>
 
+    <!-- AI-native -->
+    <section class="h-sec" id="ai-native" data-sec="Build with AI">
+      <div class="h-head">
+        <div><h2>Give your AI assistant real Canton knowledge</h2><p>Open-source tools from the Canton Foundation for Claude, Cursor, Codex and other coding assistants.</p></div>
+      </div>
+      <div class="ai-tools">
+        <div class="h-card lift ai-tool">
+          <h3>Canton MCP server</h3>
+          <p>Answers Canton and Daml questions inside your editor, reviews your code, and guides you based on the stack you're coming from.</p>
+          <div class="try"><span>Try asking</span>I'm a Solidity dev, how do I start building on Canton?</div>
+          <div class="cmd"><code>npx @canton-network-devs/canton-mcp-server install</code><button type="button" data-copy="npx @canton-network-devs/canton-mcp-server install">Copy</button></div>
+          <div class="links"><a href="https://github.com/canton-network-devs/Build-on-Canton-MCP" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="h-card lift ai-tool">
+          <h3>CF Daml Skill</h3>
+          <p>Teaches your assistant to write correct Daml: catches authorization errors, knows the Canton 3.5 to 3.7 specifics, and reviews code against proven patterns.</p>
+          <div class="cmd"><code>npx @canton-network-devs/cf-daml-skill</code><button type="button" data-copy="npx @canton-network-devs/cf-daml-skill">Copy</button></div>
+          <div class="links"><a href="https://github.com/canton-network-devs/CF-Daml-Skill" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="h-card lift ai-tool">
+          <h3>llms.txt</h3>
+          <p>Plain-text indexes an assistant can read in one fetch: every tool on this hub, and every page of the Canton Network docs.</p>
+          <div class="cmd"><code>curl https://dev-hub.canton.foundation/llms.txt</code><button type="button" data-copy="curl https://dev-hub.canton.foundation/llms.txt">Copy</button></div>
+          <div class="links"><a href="/llms.txt" target="_blank" rel="noopener">Dev Hub llms.txt</a><a href="https://docs.canton.network/llms.txt" target="_blank" rel="noopener">Docs llms.txt</a></div>
+        </div>
+      </div>
+    </section>
+
     <!-- Ecosystem feed -->
     <section class="h-sec" id="network" data-sec="Network updates">
       <div class="h-head">
@@ -1118,8 +1107,19 @@ a.feed-item:hover .t { color: var(--white); }
       </div>
     </section>
 
+    <!-- Latest tools -->
+    <section class="h-sec" id="latest" data-sec="Latest tools">
+      <div class="h-head">
+        <div><h2>Just added to the hub</h2><p>The newest tools from the ecosystem directory.</p></div>
+        <a class="h-more" href="/#tools">Browse all <span id="tool-total-2"></span> tools <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="latest" id="latest-tools">
+        <div class="card card-skel"></div><div class="card card-skel"></div><div class="card card-skel"></div>
+      </div>
+    </section>
+
     <!-- Featured projects (home.json) -->
-    <section class="h-sec" id="featured" data-sec="Featured projects" hidden>
+    <section class="h-sec" id="featured" data-sec="Featured projects">
       <div class="h-head">
         <div><h2>Highlighted in the ecosystem</h2><p>Apps and infrastructure live on Canton, picked by the Canton Foundation DevRel team.</p></div>
         <a class="h-more" href="https://github.com/canton-network-devs/Canton-Developer-Hub/blob/page/content/HOME-CONTENT.md#highlight-an-app" target="_blank" rel="noopener">Suggest a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
