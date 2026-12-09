@@ -1,0 +1,1993 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta name="giscus:backlink" content="https://dev-hub.canton.foundation">
+<meta charset="UTF-8" />
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; connect-src 'self' https://api.groq.com https://api.rss2json.com https://raw.githubusercontent.com https://api.github.com https://lists.sync.global https://giscus.app; img-src 'self' https://i.ytimg.com data:; frame-src https://giscus.app https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; https://cdn.vercel-insights.com; https://vitals.vercel-insights.com; font-src https://fonts.gstatic.com;">
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Home · Canton Developer Hub</title>
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+<style>
+:root {
+  --yellow:  #F3FF97;
+  --black:   #030206;
+  --white:   #FFFFFC;
+  --lilac:   #D5A5E3;
+  --purple:  #875CFF;
+  --taupe:   #A89F91;
+  --bg:      #FFFFFC;
+  --surface: #f4f3f0;
+  --border:  rgba(3,2,6,0.12);
+  --border-md: rgba(3,2,6,0.2);
+  --text:    #030206;
+  --muted:   #5a5860;
+  --hint:    #9a97a0;
+  --glass-bg: rgba(255,255,252,0.65);
+  --glass-border: rgba(3,2,6,0.1);
+  --glass-dark: #030206;
+  --glass-dark-border: rgba(135,92,255,0.2);
+}
+*,*::before,*::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { font-size: 16px; scroll-behavior: smooth; }
+body { font-family: 'IBM Plex Sans', system-ui, sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+a { color: inherit; text-decoration: none; }
+button { cursor: pointer; font-family: inherit; }
+.disclaimer-bar { background: #030206; border-bottom: 1px solid rgba(135,92,255,0.4); padding: 0 2rem; display: flex; align-items: center; justify-content: space-between; gap: 12px; position: sticky; top: 0; z-index: 200; }
+.disclaimer-bar-inner { display: flex; align-items: flex-start; gap: 8px; flex: 1; padding: 8px 0; }
+.disclaimer-bar-icon { flex-shrink: 0; width: 14px; height: 14px; margin-top: 2px; opacity: 0.5; }
+.disclaimer-bar-text { font-size: 12px; font-weight: 400; color: rgb(254, 254, 254); line-height: 1.55; }
+.disclaimer-bar-text strong { font-weight: 500; color: rgba(255, 255, 252, 0.954); }
+.disclaimer-bar-close { flex-shrink: 0; background: none; border: none; cursor: pointer; color: rgba(255,255,252,0.25); font-size: 18px; line-height: 1; padding: 4px 2px; transition: color 0.15s; align-self: flex-start; margin-top: 6px; }
+.disclaimer-bar-close:hover { color: rgba(255,255,252,0.6); }
+.site-header {
+  background: rgba(3,2,6,0.88);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(135,92,255,0.15);
+  padding: 0 2rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px; position: sticky; top: 0; z-index: 100;
+}
+.logo { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--white); letter-spacing: -0.01em; }
+.header-actions { display: flex; gap: 8px; align-items: center; }
+.header-btn { font-family: 'IBM Plex Sans', sans-serif; font-size: 12px; font-weight: 400; padding: 6px 14px; border-radius: 100px; text-decoration: none; white-space: nowrap; transition: all 0.15s; }
+.header-btn.outline { border: 1px solid rgba(255,255,252,0.18); color: rgba(255,255,252,0.75); background: transparent; }
+.header-btn.outline:hover { border-color: rgba(255,255,252,0.45); color: var(--white); }
+.header-btn.filled { border: 1px solid var(--yellow); background: var(--yellow); color: var(--black); font-weight: 500; }
+.header-btn.filled:hover { background: #e8f080; }
+.header-btn.halffilled { border: 1px solid var(--lilac); background: var(--lilac); color: var(--black); font-weight: 500; }
+.header-btn.halffilled:hover { background: #D5A5E3; }
+.header-btn.ghost { border: 1px solid rgba(255,255,252,0.1); color: rgba(255,255,252,0.5); background: transparent; font-size: 11px; }
+.header-btn.ghost:hover { border-color: rgba(255,255,252,0.25); color: rgba(255,255,252,0.75); }
+@media (max-width: 600px) { .header-btn.outline { display: none; } }
+.app-shell {
+  display: grid;
+  grid-template-columns: 248px minmax(0,1fr);
+  min-height: calc(100vh - 56px);
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0;
+  gap: 0;
+}
+.sidebar {
+  position: sticky;
+  top: 56px;
+  height: calc(100vh - 56px);
+  overflow-y: auto;
+  padding: 1.25rem 1rem 1.5rem 1.5rem;
+  border-right: 1px solid var(--border);
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+.sidebar::-webkit-scrollbar { display: none; }
+.sidebar-label {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 9px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--hint); margin-bottom: 8px; margin-top: 18px;
+  display: flex; align-items: center; gap: 6px;
+}
+.sidebar-label:first-child { margin-top: 0; }
+.sidebar-label::after { content: ''; flex: 1; height: 1px; background: var(--border); }
+.glass-card {
+  background: var(--glass-bg);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 10px;
+  padding: 10px 12px;
+  margin-bottom: 6px;
+  transition: border-color 0.15s, box-shadow 0.15s, background 0.15s;
+}
+.glass-card:last-child { margin-bottom: 0; }
+.glass-card:hover { border-color: rgba(3,2,6,0.18); box-shadow: 0 2px 12px rgba(3,2,6,0.07); }
+.glass-card-link { text-decoration: none; color: inherit; display: block; }
+.glass-card-link:hover .glass-card { border-color: rgba(3,2,6,0.18); box-shadow: 0 2px 12px rgba(3,2,6,0.07); }
+.cip-card { border-left: 2px solid rgba(243,255,151,0.6); }
+.cip-card:hover { border-left-color: var(--yellow); box-shadow: 0 2px 12px rgba(243,255,151,0.12); }
+.cip-number { font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500; color: var(--hint); letter-spacing: 0.06em; margin-bottom: 3px; }
+.cip-title { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.35; margin-bottom: 4px; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.cip-meta { display: flex; align-items: center; justify-content: space-between; gap: 6px; }
+.cip-date { font-size: 10px; color: var(--hint); }
+.cip-badge { font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 100px; background: rgba(243,255,151,0.2); color: #5a5a00; border: 1px solid rgba(243,255,151,0.5); white-space: nowrap; }
+.devfund-card { border-left: 2px solid rgba(76,175,80,0.3); padding: 10px 12px; border-radius: 10px; background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid rgba(76,175,80,0.15); border-left: 2px solid #875CFF; margin-bottom: 6px; text-decoration: none; color: inherit; display: block; transition: border-color 0.15s, box-shadow 0.15s; }
+.devfund-card:last-child { margin-bottom: 0; }
+.devfund-card:hover { border-left-color: #D5A5E3; box-shadow: 0 2px 12px rgba(76,175,80,0.1); }
+.devfund-card-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 6px; margin-bottom: 3px; }
+.devfund-badge { font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 100px; background: rgba(76,175,80,0.12); color: #875CFF; border: 1px solid #875CFF; white-space: nowrap; flex-shrink: 0; }
+.devfund-name { font-size: 12px; font-weight: 500; color: var(--text); line-height: 1.35; }
+.devfund-date { font-size: 10px; color: var(--hint); }
+.devfund-error { font-size: 11px; color: var(--hint); padding: 6px 0; }
+.new-tool-card { background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 10px; padding: 10px 12px; margin-bottom: 6px; transition: border-color 0.15s; }
+.new-tool-card:last-child { margin-bottom: 0; }
+.new-tool-card:hover { border-color: rgba(3,2,6,0.18); }
+.new-tool-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 3px; }
+.new-tool-name { font-size: 12px; font-weight: 500; color: var(--text); }
+.new-badge { font-size: 8.5px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 2px 6px; border-radius: 100px; background: var(--yellow); color: var(--black); }
+.new-tool-desc { font-size: 11px; color: var(--muted); line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.video-card { display: flex; gap: 8px; align-items: flex-start; padding: 8px; background: var(--glass-bg); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); border: 1px solid var(--glass-border); border-radius: 8px; text-decoration: none; color: inherit; margin-bottom: 6px; transition: border-color 0.15s; }
+.video-card:hover { border-color: rgba(3,2,6,0.18); }
+.video-thumb { width: 72px; height: 40px; object-fit: cover; border-radius: 4px; flex-shrink: 0; background: var(--surface); }
+.video-thumb-placeholder { width: 72px; height: 40px; border-radius: 4px; flex-shrink: 0; background: var(--surface); display: flex; align-items: center; justify-content: center; }
+.video-thumb-placeholder svg { width: 16px; height: 16px; opacity: 0.3; }
+.video-info { flex: 1; min-width: 0; }
+.video-title { font-size: 11.5px; font-weight: 500; color: var(--text); line-height: 1.4; display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.video-date { font-size: 10px; color: var(--hint); margin-top: 3px; }
+.video-badge { display: inline-block; font-size: 8px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; padding: 1px 5px; border-radius: 3px; background: #ff0000; color: white; margin-bottom: 3px; }
+.feed-loading { font-size: 11px; color: var(--hint); padding: 6px 0; }
+.video-card-loading { opacity: 0.35; }
+.video-shimmer-title { background: var(--surface); height: 11px; border-radius: 3px; margin-bottom: 5px; }
+.video-shimmer-date { background: var(--surface); height: 9px; border-radius: 3px; width: 55%; }
+.main-area {
+  padding: 0 1.5rem 5rem;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+.ai-view {
+  min-height: calc(100vh - var(--stick-top, 56px) - 240px);
+  display: flex; flex-direction: column; justify-content: center;
+  padding: 2rem 0 2rem;
+  max-width: 880px; width: 100%; margin: 0 auto;
+}
+.ai-hero {
+  text-align: center;
+  padding-bottom: 2rem;
+}
+.ai-hero-eyebrow {
+  font-family: 'IBM Plex Mono', monospace;
+  font-size: 10px; font-weight: 500;
+  letter-spacing: 0.12em; text-transform: uppercase;
+  color: var(--purple); margin-bottom: 1rem;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.ai-hero-eyebrow::before,.ai-hero-eyebrow::after { content: ''; flex: 1; max-width: 60px; height: 1px; background: linear-gradient(to right, transparent, rgba(135,92,255,0.3)); }
+.ai-hero-eyebrow::after { background: linear-gradient(to left, transparent, rgba(135,92,255,0.3)); }
+.ai-hero h2 {
+  font-size: clamp(24px, 3.5vw, 36px);
+  font-weight: 300; color: var(--text);
+  letter-spacing: -0.025em; line-height: 1.2;
+  margin-bottom: 0.6rem;
+}
+.ai-hero h2 em { font-style: normal; color: var(--purple); }
+.ai-hero p { font-size: 14px; font-weight: 300; color: var(--muted); max-width: 480px; margin: 0 auto; line-height: 1.6; }
+.ai-panel {
+  background: var(--glass-dark);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid var(--glass-dark-border);
+  border-radius: 16px;
+  padding: 1.75rem;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 8px 32px rgba(3,2,6,0.12), inset 0 1px 0 rgba(255,255,252,0.06);
+}
+.ai-panel::before {
+  content: ''; position: absolute;
+  top: -60px; right: -60px;
+  width: 220px; height: 220px;
+  background: radial-gradient(circle, rgba(135,92,255,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ai-panel::after {
+  content: ''; position: absolute;
+  bottom: -40px; left: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(243,255,151,0.05) 0%, transparent 70%);
+  pointer-events: none;
+}
+.ai-input-row { display: flex; gap: 8px; position: relative; z-index: 1; }
+.ai-textarea {
+  flex: 1; padding: 12px 16px;
+  background: rgba(255,255,252,0.04);
+  border: 1px solid rgba(135,92,255,0.2);
+  border-radius: 10px; color: var(--white);
+  font-family: inherit; font-size: 14px; font-weight: 300;
+  resize: none; outline: none; height: 52px;
+  transition: border-color 0.15s, height 0.2s, box-shadow 0.15s;
+  line-height: 1.5;
+}
+.ai-textarea::placeholder { color: rgba(255,255,252,0.25); }
+.ai-textarea:focus {
+  border-color: rgba(135,92,255,0.5);
+  height: 80px;
+  box-shadow: 0 0 0 3px rgba(135,92,255,0.08);
+}
+.ai-submit {
+  padding: 0 20px;
+  background: linear-gradient(135deg, var(--purple) 0%, #6a3fd0 100%);
+  border: none; border-radius: 10px; color: white;
+  font-size: 13px; font-weight: 500; white-space: nowrap;
+  transition: all 0.15s; flex-shrink: 0;
+  box-shadow: 0 2px 8px rgba(135,92,255,0.3);
+}
+.ai-submit:hover { background: linear-gradient(135deg, #7650e8 0%, #5a2fc0 100%); box-shadow: 0 4px 16px rgba(135,92,255,0.4); transform: translateY(-1px); }
+.ai-submit:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.ai-quick-prompts { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; position: relative; z-index: 1; }
+.ai-quick-btn {
+  font-size: 11px; color: rgba(255,255,252,0.45);
+  border: 1px solid rgba(255,255,252,0.1);
+  background: rgba(255,255,252,0.04);
+  border-radius: 100px; padding: 4px 10px;
+  cursor: pointer; transition: all 0.13s; white-space: nowrap;
+  font-family: inherit;
+}
+.ai-quick-btn:hover { color: rgba(255,255,252,0.75); border-color: rgba(255,255,252,0.2); background: rgba(255,255,252,0.07); }
+.ai-thinking { display: none; align-items: center; gap: 8px; margin-top: 14px; font-size: 12px; color: rgba(255,255,252,0.35); position: relative; z-index: 1; }
+.ai-thinking.visible { display: flex; }
+.ai-dot { width: 4px; height: 4px; border-radius: 50%; background: var(--purple); animation: pulse 1.2s ease-in-out infinite; }
+.ai-dot:nth-child(2) { animation-delay: 0.2s; }
+.ai-dot:nth-child(3) { animation-delay: 0.4s; }
+@keyframes pulse { 0%,100% { opacity: 0.3; transform: scale(0.8); } 50% { opacity: 1; transform: scale(1.2); } }
+.ai-response {
+  margin-top: 14px; padding: 14px 16px;
+  background: rgba(255,255,252,0.04);
+  border: 1px solid rgba(255,255,252,0.07);
+  border-radius: 10px;
+  font-size: 13px; font-weight: 300;
+  color: rgba(255,255,252,0.82);
+  line-height: 1.9; display: none;
+  white-space: pre-wrap;
+  position: relative; z-index: 1;
+}
+.ai-response.visible { display: block; }
+.ai-actions { display: none; align-items: center; gap: 8px; margin-top: 10px; position: relative; z-index: 1; font-size: 12px; color: rgba(255,255,252,0.45); flex-wrap: wrap; }
+.ai-actions.visible { display: flex; }
+.ai-action-btn { background: rgba(255,255,252,0.04); border: 1px solid rgba(255,255,252,0.12); color: rgba(255,255,252,0.7); border-radius: 100px; padding: 4px 11px; font-size: 12px; transition: all 0.13s; }
+.ai-action-btn:hover:not(:disabled) { border-color: rgba(255,255,252,0.3); color: var(--white); }
+.ai-action-btn:disabled { cursor: default; }
+.ai-action-btn.chosen { border-color: var(--purple); background: rgba(135,92,255,0.2); color: var(--white); }
+.ai-actions .sep { flex: 1; }
+.ai-thanks { color: rgba(255,255,252,0.55); }
+.ai-cip-context {
+  display: none; align-items: center; gap: 6px;
+  margin-bottom: 10px;
+  font-size: 11px; color: rgba(135,92,255,0.8);
+  font-family: 'IBM Plex Mono', monospace;
+}
+.ai-cip-context.visible { display: flex; }
+.ai-cip-context-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--purple); animation: pulse 2s ease-in-out infinite; }
+.ai-tool-chip {
+  display: inline-flex; align-items: center; gap: 4px;
+  background: rgba(135,92,255,0.15); color: #c4b0ff;
+  border: 1px solid rgba(135,92,255,0.3); border-radius: 4px;
+  padding: 2px 8px; font-size: 11.5px; font-weight: 500;
+  cursor: pointer; transition: all 0.13s;
+  white-space: nowrap; vertical-align: middle;
+  font-family: inherit; margin: 0 2px;
+}
+.ai-tool-chip:hover { background: rgba(135,92,255,0.28); border-color: rgba(135,92,255,0.55); color: #fff; }
+.ai-tool-chip::before { content: '↓'; font-size: 9px; opacity: 0.6; }
+.state-msg { text-align: center; padding: 4rem 1rem; color: var(--muted); font-size: 14px; font-weight: 300; }
+.state-msg strong { display: block; font-size: 16px; font-weight: 500; margin-bottom: 6px; color: var(--text); }
+.spinner { width: 26px; height: 26px; border: 2px solid var(--border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 1rem; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.card {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  border-radius: 14px; padding: 1.25rem;
+  display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 0.18s, box-shadow 0.16s;
+  position: relative;
+}
+.card:hover { border-color: rgba(3,2,6,0.18); box-shadow: 0 4px 20px rgba(2,2,5,0.08); }
+.card.selected { border-color: var(--purple); box-shadow: 0 0 0 2px rgba(135,92,255,0.12); }
+.card-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
+.card-name { font-size: 14px; font-weight: 500; color: var(--text); line-height: 1.3; letter-spacing: -0.01em; }
+.card-maker { font-size: 11px; color: var(--hint); margin-top: 2px; font-weight: 500; }
+.badge { font-size: 11px; font-weight: 600; padding: 3px 9px; border-radius: 100px; white-space: nowrap; flex-shrink: 0; letter-spacing: 0.02em; }
+.badge.official { background: var(--yellow); color: var(--black); }
+.badge.partner { background: rgba(213,165,227,0.2); color: #4a2060; }
+.cat-tag { display: inline-block; width: fit-content; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 100px; background: var(--surface); color: var(--muted); border: 1px solid rgba(3,2,6,0.15); }
+.badge-devfund { display: inline-flex; align-items: center; font-size: 10px; font-weight: 600; padding: 2px 7px; border-radius: 100px; background: rgba(76,175,80,0.1); color: #2e7d32; border: 1px solid rgba(76,175,80,0.3); white-space: nowrap; }
+.card-desc { font-size: 12px; font-weight: 400; color: var(--muted); line-height: 1.65; flex: 1; }
+.card-links { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 2px; }
+.card-link { font-size: 12px; font-weight: 400; color: var(--purple); display: flex; align-items: center; gap: 3px; transition: opacity 0.12s; }
+.card-link:hover { opacity: 0.7; text-decoration: underline; }
+.card-link svg { width: 10px; height: 10px; flex-shrink: 0; }
+.card-meta { font-size: 10px; color: var(--hint); }
+.card-meta.stale { color: #c0780a; font-weight: 500; }
+.compare-label { display: flex; align-items: center; gap: 5px; cursor: pointer; font-size: 11px; color: var(--muted); user-select: none; -webkit-user-select: none; flex-shrink: 0; margin-left: auto; }
+.compare-label:hover { color: var(--text); }
+.compare-check { width: 14px; height: 14px; border-radius: 3px; border: 1.5px solid #aaa; background: #f0eef8; appearance: none; cursor: pointer; transition: all 0.13s; flex-shrink: 0; position: relative; }
+.compare-check:checked { background: var(--purple); border-color: var(--purple); }
+.compare-check:checked::after { content: '✓'; position: absolute; top: -1px; left: 2px; color: white; font-size: 9px; font-weight: 700; }
+.card-footer { display: flex; align-items: center; margin-top: 4px; padding-top: 10px; border-top: 1px solid var(--border); gap: 8px; }
+.vote-btn { display: inline-flex; align-items: center; gap: 5px; padding: 4px 10px; border-radius: 100px; border: 1.5px solid var(--border); background: transparent; color: var(--muted); font-size: 11px; font-weight: 500; white-space: nowrap; flex-shrink: 0; transition: all 0.15s; }
+.vote-btn:hover { border-color: var(--purple); color: var(--purple); background: rgba(135,92,255,0.04); }
+.vote-btn.active { border-color: var(--purple); color: var(--purple); background: rgba(135,92,255,0.07); }
+.reaction-count { display: flex; align-items: center; gap: 4px; font-size: 11px; color: var(--hint); white-space: nowrap; opacity: 0; transition: opacity 0.4s; }
+.reaction-count.visible { opacity: 1; }
+.reaction-count .rc-num { font-size: 11px; font-weight: 600; color: var(--purple); }
+.compare-panel { position: fixed; top: 0; right: 0; bottom: 0; width: 480px; background: var(--white); border-left: 1px solid var(--border); z-index: 200; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.3s ease; box-shadow: -8px 0 32px rgba(3,2,6,0.1); }
+.compare-panel.open { transform: translateX(0); }
+.compare-panel-header { padding: 1rem 1.25rem; border-bottom: 1px solid var(--border); display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
+.compare-panel-title { font-size: 14px; font-weight: 600; color: var(--text); }
+.compare-panel-close { background: none; border: none; font-size: 20px; color: var(--muted); line-height: 1; padding: 2px 4px; transition: color 0.13s; }
+.compare-panel-close:hover { color: var(--text); }
+.compare-panel-body { flex: 1; overflow-y: auto; padding: 1rem 1.25rem; }
+.compare-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.compare-table th { text-align: left; padding: 8px 10px; background: var(--surface); font-size: 11px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.05em; border-bottom: 1px solid var(--border); }
+.compare-table td { padding: 10px; border-bottom: 1px solid var(--border); vertical-align: top; line-height: 1.5; color: var(--text); font-size: 12px; }
+.compare-table tr:last-child td { border-bottom: none; }
+.compare-table .row-label { font-weight: 500; color: var(--muted); font-size: 11px; background: var(--surface); }
+.compare-clear-btn { width: calc(100% - 2.5rem); margin: 0 1.25rem 1rem; padding: 8px; background: none; border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--muted); transition: all 0.13s; }
+.compare-clear-btn:hover { border-color: var(--border-md); color: var(--text); }
+.compare-bar { position: fixed; bottom: 1.5rem; left: 50%; transform: translateX(-50%) translateY(10px); background: var(--black); border: 1px solid rgba(255,255,252,0.12); border-radius: 100px; padding: 10px 18px; display: flex; align-items: center; gap: 12px; font-size: 13px; color: var(--white); box-shadow: 0 8px 24px rgba(3,2,6,0.2); z-index: 150; opacity: 0; pointer-events: none; transition: opacity 0.2s, transform 0.2s; }
+.compare-bar.visible { opacity: 1; pointer-events: all; transform: translateX(-50%) translateY(0); }
+.compare-bar-count { font-weight: 500; }
+.compare-bar-btn { background: var(--yellow); color: var(--black); border: none; border-radius: 100px; padding: 6px 14px; font-size: 12px; font-weight: 600; transition: background 0.13s; }
+.compare-bar-btn:hover { background: #e8f080; }
+.compare-bar-clear { background: none; border: none; color: rgba(255,255,252,0.35); font-size: 11px; transition: color 0.13s; }
+.compare-bar-clear:hover { color: rgba(255,255,252,0.7); }
+.giscus-overlay { display: none; position: fixed; inset: 0; z-index: 999; background: rgba(3,2,6,0.5); align-items: center; justify-content: center; backdrop-filter: blur(4px); }
+.giscus-overlay.open { display: flex; }
+.giscus-panel { background: var(--white); border-radius: 16px; border: 1px solid var(--border); width: min(480px, calc(100vw - 2rem)); max-height: 85vh; overflow-y: auto; box-shadow: 0 24px 64px rgba(3,2,6,0.2); display: flex; flex-direction: column; }
+.giscus-panel-header { display: flex; align-items: center; justify-content: space-between; padding: 14px 18px 12px; border-bottom: 1px solid var(--border); flex-shrink: 0; }
+.giscus-panel-title { font-size: 13px; font-weight: 500; color: var(--text); }
+.giscus-panel-sub { font-size: 11px; color: var(--hint); margin-top: 2px; }
+.giscus-panel-close { background: none; border: none; font-size: 20px; color: var(--hint); line-height: 1; padding: 2px 4px; transition: color 0.15s; }
+.giscus-panel-close:hover { color: var(--text); }
+.giscus-panel-body { padding: 12px 18px 16px; min-height: 120px; }
+.giscus-panel-body iframe { width: 100% !important; border: none !important; }
+.panel-loading { text-align: center; padding: 2rem; color: var(--hint); font-size: 13px; }
+.panel-spinner { width: 22px; height: 22px; border: 2px solid var(--border); border-top-color: var(--purple); border-radius: 50%; animation: spin 0.7s linear infinite; margin: 0 auto 10px; }
+.site-footer { background: var(--black); padding: 1.5rem 2rem; text-align: center; font-size: 12px; color: var(--taupe); border-top: 1px solid rgba(255,255,252,0.05); font-weight: 300; }
+.site-footer a { color: var(--yellow); }
+.site-footer a:hover { text-decoration: underline; }
+@media (max-width: 1200px) {
+  .app-shell { grid-template-columns: 220px minmax(0,1fr); }
+}
+@media (max-width: 960px) {
+  .app-shell { grid-template-columns: 1fr; }
+  .sidebar { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--border); padding: 1.25rem 1rem; }
+  .sidebar { order: 2; border-top: 1px solid var(--border); border-bottom: none; }
+  .main-area { padding: 0 1rem 3rem; }
+  .ai-view { min-height: 0; }
+}
+@media (max-width: 600px) {
+  .site-header { padding: 0 1rem; }
+  .disclaimer-bar { padding: 0 1rem; }
+  .compare-panel { width: 100%; }
+  .ai-quick-prompts { display: none; }
+}
+.browse-link {
+  align-self: center; margin-top: 1.25rem;
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 13px; color: var(--muted);
+  padding: 6px 4px; border-bottom: 1px solid transparent;
+  transition: color 0.15s, border-color 0.15s;
+}
+.browse-link:hover { color: var(--text); border-bottom-color: var(--border-md); }
+.browse-link svg { width: 12px; height: 12px; }
+.browse-link strong { font-weight: 600; color: var(--text); }
+.tools-sheet {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-bottom: none;
+  border-radius: 22px 22px 0 0;
+  padding: 0 1.5rem 3rem;
+  margin: 0 -0.5rem;
+  scroll-margin-top: var(--stick-top, 56px);
+  position: relative;
+}
+.sheet-handle { width: 40px; height: 4px; border-radius: 4px; background: var(--border-md); margin: 10px auto 0; }
+.sheet-head { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding: 1rem 0 0.25rem; flex-wrap: wrap; }
+.sheet-head h2 { font-size: 22px; font-weight: 400; letter-spacing: -0.02em; }
+.sheet-head p { font-size: 12.5px; color: var(--muted); font-weight: 300; }
+.tool-toolbar {
+  position: sticky; top: var(--stick-top, 56px); z-index: 50;
+  background: var(--surface);
+  padding: 12px 0 10px;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: 14px;
+  display: flex; flex-direction: column; gap: 8px;
+}
+.toolbar-row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.tool-search-wrap { position: relative; flex: 1 1 260px; max-width: 420px; }
+.tool-search-wrap svg { position: absolute; left: 11px; top: 50%; transform: translateY(-50%); width: 14px; height: 14px; opacity: 0.4; pointer-events: none; }
+#tool-search { width: 100%; height: 36px; padding: 0 12px 0 33px; border: 1px solid var(--border); border-radius: 10px; background: var(--bg); font-family: inherit; font-size: 13px; color: var(--text); outline: none; transition: border-color 0.15s; }
+#tool-search:focus { border-color: var(--purple); }
+#tool-search::placeholder { color: var(--hint); }
+.type-pills, .cat-pills { display: flex; flex-wrap: wrap; gap: 5px; }
+.pill { height: 30px; padding: 0 12px; border-radius: 100px; border: 1.5px solid var(--border); background: var(--bg); color: var(--muted); font-size: 12px; font-weight: 500; white-space: nowrap; transition: all 0.13s; }
+.pill:hover { border-color: var(--border-md); color: var(--text); }
+.pill.active { background: var(--black); color: var(--lilac); border-color: var(--black); font-weight: 600; }
+.pill.p-official.active { color: var(--yellow); }
+.pill.p-partner.active { background: var(--bg); color: var(--purple); border-color: var(--purple); }
+.pill.p-devfund.active { background: #0a1a0a; color: #7dde7d; border-color: #4caf50; }
+.cat-pills .pill { height: 26px; padding: 0 10px; font-size: 11px; border-width: 1px; }
+.tool-count { font-size: 11.5px; color: var(--hint); margin-left: auto; white-space: nowrap; }
+.tool-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 12px; }
+.tool-grid .card { background: var(--bg); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.tool-grid .card-desc { display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.card.flash { border-color: var(--purple); box-shadow: 0 0 0 3px rgba(135,92,255,0.25); }
+.tool-empty { grid-column: 1 / -1; text-align: center; padding: 3rem 1rem; color: var(--muted); font-size: 14px; }
+.tool-empty button { margin-top: 10px; background: none; border: 1px solid var(--border-md); border-radius: 100px; padding: 6px 14px; font-size: 12px; color: var(--text); }
+:focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } *, *::before, *::after { transition: none !important; animation: none !important; } }
+@media (max-width: 960px) { .tools-sheet { margin: 0 -1rem; padding: 0 1rem 2rem; } .tool-count { margin-left: 0; } }
+:root {
+  --bg: #07060B; --bg-2: #0D0B14;
+  --panel: rgba(255,255,252,.035);
+  --line: rgba(213,165,227,.12); --line-2: rgba(213,165,227,.2); --line-3: rgba(213,165,227,.34);
+  --text: #F4F2F7; --body: #CFCAD8; --muted: #A49FB0; --dim: #827C8F;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+  --surface: var(--bg-2); --border: var(--line); --border-md: var(--line-2);
+  --hint: var(--dim); --glass-bg: var(--panel); --glass-border: var(--line);
+}
+html { background: var(--bg); color-scheme: dark; }
+body { background: transparent; color: var(--text); }
+::selection { background: rgba(135,92,255,.35); color: var(--white); }
+:focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
+.page-glow { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(60vw 50vw at 12% -8%, rgba(135,92,255,.22), transparent 62%),
+    radial-gradient(50vw 40vw at 92% 6%, rgba(213,165,227,.10), transparent 60%),
+    radial-gradient(70vw 50vw at 50% 110%, rgba(135,92,255,.12), transparent 65%),
+    linear-gradient(180deg, #08060E 0%, #07060B 45%, #0A0713 100%); }
+#starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; }
+.disclaimer-bar { background: rgba(7,6,11,.92); border-bottom: 1px solid var(--line); }
+.disclaimer-bar-text { color: var(--dim); }
+.disclaimer-bar-text strong { color: var(--body); }
+.disclaimer-bar-close { color: var(--dim); }
+.disclaimer-bar-close:hover { color: var(--yellow); }
+.site-header { background: rgba(7,6,11,.75); border-bottom: 1px solid var(--line); }
+.logo { color: var(--text); }
+.header-btn.outline { border-color: var(--line-2); color: var(--body); }
+.header-btn.outline:hover { border-color: var(--line-3); color: var(--white); }
+.header-btn.filled:hover { background: var(--white); border-color: var(--white); }
+.sidebar { border-right: 1px solid var(--line); background: transparent; }
+.sidebar-label { font-family: var(--mono); color: var(--lilac); }
+.sidebar-label::after { background: var(--line); }
+.glass-card, .new-tool-card, .video-card, .devfund-card {
+  background: linear-gradient(180deg, rgba(255,255,252,.045), rgba(255,255,252,.015)), rgba(10,8,16,.78);
+  -webkit-backdrop-filter: none; backdrop-filter: none;
+  border: 1px solid var(--line); border-radius: 12px; transition: border-color .2s, transform .2s; }
+.glass-card:hover, .glass-card-link:hover .glass-card, .new-tool-card:hover, .video-card:hover, .devfund-card:hover {
+  border-color: var(--line-3); box-shadow: none; transform: translateY(-1px); }
+.cip-card, .cip-card:hover, .devfund-card, .devfund-card:hover { border-left: 1px solid var(--line); }
+.cip-card:hover, .devfund-card:hover { border-left-color: var(--line-3); }
+.cip-number { font-family: var(--mono); color: var(--yellow); letter-spacing: .1em; }
+.cip-title, .devfund-name, .new-tool-name, .video-title { color: var(--text); }
+.devfund-name { overflow-wrap: anywhere; }   /* long proposal file names no longer spill out of the card */
+.cip-date, .devfund-date, .video-date { color: var(--dim); }
+.new-tool-desc { color: var(--muted); }
+.cip-badge, .devfund-badge, .new-badge { font-family: var(--mono); font-weight: 500; letter-spacing: .1em; border-radius: 999px; padding: 2px 8px; }
+.cip-badge { background: var(--yellow); color: #0B0A0F; border: none; }
+.devfund-badge { background: rgba(213,165,227,.08); color: var(--lilac); border: 1px solid rgba(213,165,227,.35); }
+.new-badge { background: transparent; color: var(--yellow); border: 1px solid rgba(243,255,151,.5); }
+.video-badge { background: none; color: var(--lilac); font-family: var(--mono); font-weight: 500; letter-spacing: .12em; padding: 0; border-radius: 0; }
+.video-thumb, .video-thumb-placeholder, .video-shimmer-title, .video-shimmer-date { background: rgba(255,255,252,.06); }
+.feed-loading, .devfund-error { color: var(--dim); }
+.ai-hero-eyebrow { color: var(--lilac); }
+.ai-hero-eyebrow::before { background: linear-gradient(to right, transparent, rgba(213,165,227,.35)); }
+.ai-hero-eyebrow::after { background: linear-gradient(to left, transparent, rgba(213,165,227,.35)); }
+.ai-hero h2 { color: var(--text); }
+.ai-hero h2 em { color: var(--yellow); }
+.ai-hero p { color: var(--muted); }
+.ai-panel { border: 1px solid transparent;
+  background:
+    linear-gradient(180deg, rgba(20,16,30,.94), rgba(12,10,18,.96)) padding-box,
+    linear-gradient(135deg, rgba(213,165,227,.38), rgba(213,165,227,.12) 45%, rgba(135,92,255,.5)) border-box;
+  box-shadow: 0 28px 70px -30px rgba(135,92,255,.45); -webkit-backdrop-filter: none; backdrop-filter: none; }
+.ai-panel::before, .ai-panel::after { display: none; }
+.ai-textarea { background: rgba(7,6,11,.75); border-color: var(--line-2); color: var(--text); }
+.ai-textarea::placeholder { color: var(--dim); }
+.ai-textarea:focus { border-color: var(--lilac); box-shadow: 0 0 0 3px rgba(135,92,255,.18); }
+.ai-submit { background: var(--yellow); color: #0B0A0F; font-weight: 600; box-shadow: none; }
+.ai-submit:hover { background: var(--white); box-shadow: 0 0 0 4px rgba(243,255,151,.14); transform: none; }
+.ai-quick-btn { color: var(--muted); border-color: var(--line-2); background: none; }
+.ai-quick-btn:hover { color: var(--white); border-color: var(--lilac); background: rgba(213,165,227,.08); }
+.ai-thinking { color: var(--muted); }
+.ai-dot { background: var(--lilac); }
+.ai-dot:nth-child(2) { background: var(--purple); } .ai-dot:nth-child(3) { background: var(--yellow); }
+.ai-cip-context { color: var(--lilac); }
+.ai-cip-context-dot { background: var(--yellow); }
+.ai-response { background: rgba(7,6,11,.6); border-color: var(--line); color: var(--body); }
+.ai-tool-chip { background: rgba(243,255,151,.08); color: var(--yellow); border-color: rgba(243,255,151,.32); }
+.ai-tool-chip:hover { background: var(--yellow); border-color: var(--yellow); color: #0B0A0F; }
+.ai-actions { color: var(--dim); }
+.ai-action-btn { border-color: var(--line-2); color: var(--body); }
+.ai-action-btn:hover:not(:disabled) { border-color: var(--lilac); color: var(--white); }
+.ai-action-btn.chosen { background: var(--yellow); border-color: var(--yellow); color: #0B0A0F; }
+.ai-thanks { color: var(--body); }
+.browse-link { color: var(--muted); }
+.browse-link strong { color: var(--yellow); }
+.browse-link:hover { color: var(--white); border-bottom-color: var(--line-3); }
+.tools-sheet { background: linear-gradient(180deg, rgba(20,16,30,.88), rgba(10,8,16,.92)); border-color: var(--line-2); }
+.sheet-handle { background: var(--line-3); }
+.sheet-head h2 { color: var(--text); }
+.sheet-head p { color: var(--muted); }
+.tool-toolbar { background: rgba(16,13,24,.96); border-bottom-color: var(--line); }
+#tool-search { background: rgba(7,6,11,.7); border-color: var(--line-2); color: var(--text); }
+#tool-search::placeholder { color: var(--dim); }
+#tool-search:focus { border-color: var(--lilac); }
+#tool-search::-webkit-search-cancel-button { filter: invert(1) opacity(.5); }
+.tool-search-wrap svg { stroke: var(--dim); }
+.pill { background: rgba(7,6,11,.6); border-color: var(--line-2); color: var(--body); }
+.pill:hover { border-color: var(--line-3); color: var(--white); }
+.pill.active, .pill.p-official.active, .pill.p-partner.active, .pill.p-devfund.active { background: var(--yellow); border-color: var(--yellow); color: #0B0A0F; }
+.tool-count { color: var(--dim); }
+.card, .tool-grid .card { padding: 24px 24px 20px; gap: 12px; border-radius: 16px; border: 1px solid var(--line);
+  background: linear-gradient(180deg, rgba(255,255,252,.045), rgba(255,255,252,.015)), rgba(10,8,16,.78);
+  transition: border-color .25s, transform .25s; }
+.card::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: linear-gradient(90deg, var(--purple), var(--lilac)); opacity: 0; transition: opacity .25s; }
+.card:hover, .card:focus-within { border-color: var(--line-3); box-shadow: none; transform: translateY(-2px); }
+.card:hover::before, .card:focus-within::before { opacity: 1; }
+.card.selected { border-color: var(--yellow); box-shadow: 0 0 0 1px var(--yellow); }
+.card.flash { border-color: var(--yellow); box-shadow: 0 0 0 4px rgba(243,255,151,.18); }
+.card-name { font-size: 20px; font-weight: 600; letter-spacing: -.015em; color: var(--text); }
+.card-maker { margin-top: 4px; font-family: var(--mono); font-size: 11.5px; font-weight: 400; letter-spacing: .1em; text-transform: uppercase; color: var(--dim); }
+.badge { font-size: 12px; font-weight: 500; padding: 3px 10px; border-radius: 999px; letter-spacing: 0; }
+.badge.official { background: var(--yellow); color: #0B0A0F; font-weight: 600; }
+.badge.partner { background: rgba(213,165,227,.08); color: var(--lilac); border: 1px solid rgba(213,165,227,.35); }
+.cat-tag { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--body); padding: 4px 9px; border-radius: 6px; border: 1px solid var(--line-2); background: rgba(213,165,227,.05); }
+.cat-tag::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: var(--lilac); flex: none; }
+.badge-devfund { display: inline-flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10.5px; font-weight: 500; letter-spacing: .1em; text-transform: uppercase; color: var(--yellow); padding: 4px 9px; border-radius: 6px; border: 1px solid rgba(243,255,151,.35); background: rgba(243,255,151,.05); }
+.badge-devfund::before { content: ""; width: 5px; height: 5px; border-radius: 1px; background: var(--yellow); flex: none; }
+.card-desc { font-size: 14.5px; line-height: 1.6; color: var(--muted); }
+.card-link { color: var(--yellow); font-size: 14px; font-weight: 500; }
+.card-link:hover { color: var(--white); opacity: 1; text-decoration: none; }
+.card-meta { font-size: 12.5px; color: var(--dim); }
+.card-meta.stale { color: var(--lilac); }
+.card-footer { border-top: 1px solid var(--line); padding-top: 14px; }
+.vote-btn { border: 1px solid var(--line-2); color: var(--body); border-radius: 999px; padding: 5px 12px; font-size: 12.5px; }
+.vote-btn:hover, .vote-btn.active { border-color: var(--lilac); color: var(--white); background: rgba(213,165,227,.08); }
+.reaction-count { color: var(--dim); }
+.reaction-count .rc-num { color: var(--yellow); }
+.compare-label { color: var(--muted); font-size: 12.5px; }
+.compare-label:hover { color: var(--white); }
+.compare-check { width: 16px; height: 16px; border-radius: 5px; border: 1px solid var(--dim); background: var(--bg); }
+.compare-check:checked { background: var(--yellow); border-color: var(--yellow); }
+.compare-check:checked::after { color: #0B0A0F; top: -2px; left: 3px; font-size: 11px; }
+.tool-empty { color: var(--muted); }
+.tool-empty button { border: 1px solid var(--line-3); border-radius: 999px; color: var(--text); }
+.compare-bar { background: rgba(13,11,20,.94); border: 1px solid var(--line-3); box-shadow: 0 20px 60px -20px rgba(135,92,255,.6); }
+.compare-bar-btn:hover { background: var(--white); }
+.compare-bar-clear { color: var(--dim); }
+.compare-panel { background: var(--bg-2); border-left: 1px solid var(--line-2); box-shadow: -20px 0 60px rgba(0,0,0,.5); }
+.compare-panel-header { border-bottom-color: var(--line); }
+.compare-panel-title { color: var(--text); }
+.compare-panel-close, .giscus-panel-close { color: var(--muted); }
+.compare-panel-close:hover, .giscus-panel-close:hover { color: var(--yellow); }
+.compare-table th, .compare-table .row-label { background: rgba(7,6,11,.5); color: var(--dim); }
+.compare-table th, .compare-table td { border-bottom-color: var(--line); }
+.compare-table td { color: var(--body); }
+.compare-table a { color: var(--yellow) !important; }
+.compare-clear-btn { border-color: var(--line-2); color: var(--body); }
+.giscus-overlay { background: rgba(7,6,11,.7); }
+.giscus-panel { background: var(--bg-2); border-color: var(--line-2); box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.giscus-panel-header { border-bottom-color: var(--line); }
+.giscus-panel-title { color: var(--text); }
+.site-footer { background: rgba(7,6,11,.85); border-top: 1px solid var(--line); color: var(--dim); }
+/* ── Home / Tooling view switcher (shared by index.html and home.html) ── */
+.site-header { position: sticky; }
+.view-switch { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+  background: rgba(7,6,11,.85); border: 1px solid var(--line-2); }
+.view-switch a { font-size: 13px; font-weight: 500; line-height: 1; padding: 8px 18px; border-radius: 999px;
+  color: var(--muted); transition: color .15s, background .15s; white-space: nowrap; }
+.view-switch a:hover { color: var(--white); }
+.view-switch a[aria-current="page"] { background: var(--white); color: #0B0A0F; }
+.view-switch-bar { display: none; justify-content: center; padding: 10px 1rem 4px; }
+.view-switch-bar .view-switch { position: static; transform: none; }
+@media (max-width: 760px) {
+  .site-header > .view-switch { display: none; }
+  .view-switch-bar { display: flex; }
+}
+/* ── Home view ── */
+.home-main { padding: 0 1.5rem; }
+.home-main .ai-view { min-height: 0; padding: 4.5rem 0 1rem; }
+.home-main .ai-view + .wrap > .h-sec:first-child { padding-top: 3.5rem; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+.h-sec { padding: 5.5rem 0 0; scroll-margin-top: 72px; }
+[hidden] { display: none !important; }
+.h-head { display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; margin-bottom: 1.75rem; flex-wrap: wrap; }
+.h-head h2 { font-size: clamp(24px, 3vw, 32px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--text); }
+.h-head p { margin-top: 8px; font-size: 15px; line-height: 1.6; color: var(--muted); max-width: 60ch; }
+.h-more { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--yellow); white-space: nowrap; padding: 8px 0; }
+.h-more svg { width: 14px; height: 14px; transition: transform .2s; }
+.h-more:hover { color: var(--white); }
+.h-more:hover svg { transform: translateX(3px); }
+.h-card { position: relative; border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255,255,252,.045), rgba(255,255,252,.015)), rgba(10,8,16,.78);
+  transition: border-color .25s, transform .25s; }
+.h-card::before { content: ""; position: absolute; left: 24px; right: 24px; top: -1px; height: 1px; background: linear-gradient(90deg, var(--purple), var(--lilac)); opacity: 0; transition: opacity .25s; }
+a.h-card:hover, .h-card.lift:hover { border-color: var(--line-3); transform: translateY(-2px); }
+a.h-card:hover::before, .h-card.lift:hover::before { opacity: 1; }
+.mono { font-family: var(--mono); }
+.h-empty { color: var(--dim); font-size: 13px; padding: 1rem 0; }
+
+/* Terminal quickstart */
+.term-grid { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 3rem; align-items: center; }
+.term-copy h2 { font-size: clamp(26px, 3.2vw, 36px); font-weight: 500; letter-spacing: -.03em; line-height: 1.12; color: var(--text); }
+.term-copy p { margin-top: 14px; font-size: 15px; line-height: 1.65; color: var(--muted); }
+.term-copy p code { font-family: var(--mono); font-size: 13px; color: var(--yellow); }
+.term-links { margin-top: 1.5rem; display: flex; flex-direction: column; gap: 2px; }
+.term-links a { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 14px; color: var(--body); transition: color .15s; }
+.term-links a:hover { color: var(--white); }
+.term-links a span { font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.terminal { border-radius: 12px; overflow: hidden; border: 1px solid transparent;
+  background: linear-gradient(180deg, #13101B, #0B0911) padding-box,
+    linear-gradient(135deg, rgba(213,165,227,.38), rgba(213,165,227,.1) 45%, rgba(135,92,255,.5)) border-box;
+  box-shadow: 0 30px 80px -36px rgba(135,92,255,.55); }
+.term-bar { position: relative; display: flex; align-items: center; justify-content: space-between; height: 40px; padding: 0 10px 0 14px; background: rgba(255,255,252,.035); border-bottom: 1px solid var(--line); }
+.term-dots { display: flex; gap: 8px; }
+.term-dots i { width: 12px; height: 12px; border-radius: 50%; box-shadow: inset 0 0 0 .5px rgba(0,0,0,.25); }
+.term-dots i:nth-child(1) { background: #FF5F57; }
+.term-dots i:nth-child(2) { background: #FEBC2E; }
+.term-dots i:nth-child(3) { background: #28C840; }
+.term-title { position: absolute; left: 50%; transform: translateX(-50%); font-family: var(--mono); font-size: 12px; color: var(--dim); white-space: nowrap; }
+.term-copy-btn { font-family: var(--mono); font-size: 11.5px; color: var(--body); background: none; border: 1px solid var(--line-2); border-radius: 6px; padding: 4px 10px; }
+.term-copy-btn:hover { border-color: var(--lilac); color: var(--white); }
+.term-body { padding: 18px 10px 22px 20px; font-family: var(--mono); font-size: 13px; line-height: 1.85; color: var(--text); overflow-x: auto; }
+.term-body .ln { display: flex; align-items: flex-start; gap: 10px; min-height: 24px; padding: 1px 8px 1px 0; border-radius: 6px; }
+.term-body .ln.c { display: block; white-space: pre-wrap; }
+.term-body .ln.gap { margin-top: 12px; }
+.term-body .c { color: var(--dim); }
+.term-body .c b { color: var(--lilac); font-weight: 400; }
+.term-body .p { color: var(--lilac); user-select: none; }
+.term-body .cmdtxt { flex: 1; min-width: 0; white-space: pre-wrap; overflow-wrap: anywhere; padding-left: 1.3em; text-indent: -1.3em; }
+.term-body .ln-copy { margin-top: 3px; }
+.term-body .ln-copy { opacity: 0; flex: none; font-family: var(--mono); font-size: 11px; color: var(--muted); background: rgba(255,255,252,.06); border: 1px solid var(--line-2); border-radius: 5px; padding: 1px 8px; transition: opacity .15s; }
+.term-body .ln:hover .ln-copy, .term-body .ln-copy:focus-visible { opacity: 1; }
+.term-body .ln-copy:hover { color: #0B0A0F; background: var(--yellow); border-color: var(--yellow); }
+.term-body .ln.run:hover { background: rgba(213,165,227,.06); }
+.term-body .caret { display: inline-block; width: 8px; height: 15px; background: var(--yellow); vertical-align: -2px; animation: blink 1.1s steps(1) infinite; }
+.term-body.reveal .ln { opacity: 0; transform: translateY(4px); }
+.term-body.reveal.in .ln { opacity: 1; transform: none; transition: opacity .35s ease, transform .35s ease; transition-delay: calc(var(--i) * 70ms); }
+@keyframes blink { 50% { opacity: 0; } }
+.term-note { margin-top: 12px; font-size: 13px; line-height: 1.55; color: var(--dim); }
+.term-note a { color: var(--body); border-bottom: 1px solid var(--line-2); }
+.term-note a:hover { color: var(--white); }
+@media (hover: none) { .term-body .ln-copy { opacity: 1; } }
+
+/* Persona routes */
+.routes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.route { padding: 24px; display: flex; flex-direction: column; gap: 10px; min-height: 196px; }
+.route.lead { grid-row: span 2; padding: 28px; background:
+  radial-gradient(120% 80% at 100% 0%, rgba(135,92,255,.22), transparent 60%),
+  linear-gradient(180deg, rgba(255,255,252,.05), rgba(255,255,252,.015)), rgba(10,8,16,.8); }
+.route-from { font-family: var(--mono); font-size: 12px; color: var(--lilac); }
+.route h3 { font-size: 19px; font-weight: 500; letter-spacing: -.015em; color: var(--text); line-height: 1.3; }
+.route.lead h3 { font-size: 26px; letter-spacing: -.025em; }
+.route p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.route ol { list-style: none; counter-reset: step; display: flex; flex-direction: column; gap: 2px; margin-top: 4px; }
+.route ol li { counter-increment: step; }
+.route ol a { display: grid; grid-template-columns: 26px 1fr; gap: 8px; padding: 9px 0; border-top: 1px solid var(--line); font-size: 14px; color: var(--body); transition: color .15s; }
+.route ol a::before { content: counter(step); font-family: var(--mono); font-size: 12px; color: var(--dim); padding-top: 1px; }
+.route ol a:hover { color: var(--white); }
+.route-go { margin-top: auto; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; color: var(--yellow); }
+.route-go svg { width: 14px; height: 14px; transition: transform .2s; }
+.route:hover .route-go svg { transform: translateX(3px); }
+.soon { display: inline-flex; align-self: flex-start; font-family: var(--mono); font-size: 11px; color: var(--yellow); border: 1px solid rgba(243,255,151,.32); background: rgba(243,255,151,.06); border-radius: 999px; padding: 3px 9px; }
+
+/* Latest tools */
+.latest { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.latest .card { display: flex; flex-direction: column; position: relative; }
+.latest .card-desc { display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.latest .card-skel { min-height: 220px; opacity: .4; }
+
+/* AI-native */
+.ai-tools { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.ai-tool { padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.ai-tool h3 { font-size: 19px; font-weight: 500; letter-spacing: -.015em; color: var(--text); }
+.ai-tool p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.cmd { display: flex; align-items: center; gap: 8px; margin-top: auto; border: 1px solid var(--line-2); border-radius: 10px; background: rgba(7,6,11,.75); padding: 4px 4px 4px 12px; }
+.cmd code { flex: 1; min-width: 0; font-family: var(--mono); font-size: 12px; color: var(--text); white-space: nowrap; overflow-x: auto; scrollbar-width: none; padding: 6px 0; }
+.cmd code::-webkit-scrollbar { display: none; }
+.cmd code::before { content: "$ "; color: var(--lilac); }
+.cmd button { flex: none; font-family: var(--mono); font-size: 11px; color: var(--body); background: rgba(255,255,252,.05); border: 1px solid var(--line-2); border-radius: 7px; padding: 6px 9px; }
+.cmd button:hover { color: #0B0A0F; background: var(--yellow); border-color: var(--yellow); }
+.ai-tool .try { font-size: 13px; color: var(--body); border-left: 2px solid var(--purple); padding: 2px 0 2px 12px; line-height: 1.5; }
+.ai-tool .try span { display: block; font-family: var(--mono); font-size: 11px; color: var(--dim); margin-bottom: 2px; }
+.ai-tool .links { display: flex; gap: 16px; font-size: 13px; }
+.ai-tool .links a { color: var(--yellow); }
+.ai-tool .links a:hover { color: var(--white); }
+
+/* Use cases */
+.uc-groups { columns: 2; column-gap: 12px; }
+.uc-group { padding: 8px 24px 12px; break-inside: avoid; margin-bottom: 12px; }
+.uc-group h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--lilac); padding: 16px 0 6px; }
+.uc { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
+.uc:first-of-type { border-top: 0; }
+.uc strong { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.4; }
+.uc p { grid-column: 1; font-size: 13.5px; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.uc button { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 12px; font-weight: 500; color: var(--yellow); background: rgba(243,255,151,.06); border: 1px solid rgba(243,255,151,.28); border-radius: 999px; padding: 6px 12px; white-space: nowrap; transition: background .15s, color .15s; }
+.uc button:hover { background: var(--yellow); color: #0B0A0F; }
+
+/* Ecosystem feed */
+.feed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+.feed-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.feed-col { padding: 22px 24px 10px; display: flex; flex-direction: column; }
+.feed-col > h3 { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; font-size: 16px; font-weight: 500; color: var(--text); padding-bottom: 12px; }
+.feed-col > h3 a { font-size: 12.5px; font-weight: 400; color: var(--dim); }
+.feed-col > h3 a:hover { color: var(--yellow); }
+.feed-item { display: block; padding: 13px 0; border-top: 1px solid var(--line); }
+.feed-item .k { font-family: var(--mono); font-size: 11.5px; color: var(--yellow); }
+.feed-item .t { display: block; margin-top: 3px; font-size: 14px; line-height: 1.45; color: var(--body); overflow-wrap: anywhere; transition: color .15s; }
+.feed-item .d { display: block; margin-top: 4px; font-family: var(--mono); font-size: 11.5px; color: var(--dim); }
+a.feed-item:hover .t { color: var(--white); }
+.feed-item.big .t { font-size: 19px; font-weight: 500; letter-spacing: -.01em; line-height: 1.35; color: var(--text); margin-top: 8px; }
+.feed-item .o { display: block; margin-top: 3px; font-size: 12.5px; color: var(--lilac); }
+.feed-col .h-more { margin-top: auto; padding-top: 14px; font-size: 13px; }
+
+/* Featured projects / infographics */
+.featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+.feat { padding: 22px 24px; display: flex; flex-direction: column; gap: 8px; }
+.feat .kind { font-family: var(--mono); font-size: 11.5px; color: var(--lilac); }
+.feat h3 { font-size: 18px; font-weight: 500; color: var(--text); }
+.feat .by { font-size: 12.5px; color: var(--dim); }
+.feat p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.graphics { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.graphic { overflow: hidden; display: flex; flex-direction: column; }
+.graphic img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; display: block; border-bottom: 1px solid var(--line); background: var(--bg-2); }
+.graphic span { padding: 14px 18px; font-size: 14px; color: var(--body); }
+
+/* Videos */
+.videos { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: 12px; }
+.player { overflow: hidden; display: flex; flex-direction: column; }
+.player-frame { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.player-frame img, .player-frame iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
+.player-frame button { position: absolute; inset: 0; width: 100%; background: linear-gradient(180deg, transparent 50%, rgba(7,6,11,.7)); border: 0; display: grid; place-items: center; }
+.player-frame button span { width: 68px; height: 68px; border-radius: 50%; background: var(--yellow); display: grid; place-items: center; transition: transform .2s; box-shadow: 0 10px 40px rgba(0,0,0,.5); }
+.player-frame button span svg { width: 22px; height: 22px; margin-left: 3px; fill: #0B0A0F; }
+.player-frame button:hover span { transform: scale(1.06); }
+.player-info { padding: 16px 20px 18px; }
+.player-info h3 { font-size: 18px; font-weight: 500; line-height: 1.35; color: var(--text); }
+.player-info div { margin-top: 6px; font-family: var(--mono); font-size: 12px; color: var(--dim); }
+.v-list { display: flex; flex-direction: column; gap: 12px; }
+.v-item { display: grid; grid-template-columns: 136px 1fr; gap: 12px; padding: 10px; text-align: left; color: inherit; font: inherit; width: 100%; }
+.v-item img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; display: block; background: var(--bg-2); }
+.v-item strong { font-size: 13.5px; font-weight: 500; line-height: 1.4; color: var(--body); display: -webkit-box; -webkit-line-clamp: 3; line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.v-item small { display: block; margin-top: 5px; font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.v-item.playing { border-color: var(--yellow); }
+.v-item:hover strong { color: var(--white); }
+
+/* Events + moments */
+.events { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
+.ev-list { display: flex; flex-direction: column; gap: 12px; }
+.ev { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+.ev-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.ev-top .st { font-family: var(--mono); font-size: 11px; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--line-2); color: var(--dim); }
+.ev-top .st.up { color: #0B0A0F; background: var(--yellow); border-color: var(--yellow); }
+.ev h3 { font-size: 20px; font-weight: 500; letter-spacing: -.015em; color: var(--text); }
+.ev dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
+.ev dt { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.ev dd { margin-top: 3px; font-size: 13px; color: var(--body); line-height: 1.4; }
+.moment { position: relative; overflow: hidden; min-height: 420px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
+.moment img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s; }
+.moment::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(7,6,11,.65)); pointer-events: none; }
+.moment-card { position: absolute; left: 16px; bottom: 16px; right: 16px; max-width: 360px; z-index: 1; padding: 18px 20px; border-radius: 14px; background: rgba(13,11,20,.88); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.moment-card h3 { font-size: 17px; font-weight: 500; color: var(--text); }
+.moment-card p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
+.moment-nav { position: absolute; top: 16px; right: 16px; z-index: 1; display: flex; gap: 6px; }
+.moment-nav button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(13,11,20,.8); color: var(--text); font-size: 15px; display: grid; place-items: center; }
+.moment-nav button:hover { border-color: var(--yellow); color: var(--yellow); }
+.events.solo { grid-template-columns: minmax(0, 1fr); }
+
+/* Closing band + footer */
+.closing { margin-top: 6rem; padding: 3rem; border-radius: 20px; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
+  background: radial-gradient(80% 140% at 0% 100%, rgba(135,92,255,.28), transparent 60%), linear-gradient(180deg, rgba(20,16,30,.92), rgba(10,8,16,.94));
+  border: 1px solid var(--line-2); }
+.closing h2 { font-size: clamp(24px, 3vw, 34px); font-weight: 500; letter-spacing: -.03em; line-height: 1.15; color: var(--text); max-width: 22ch; }
+.closing p { margin-top: 10px; font-size: 15px; color: var(--muted); max-width: 52ch; line-height: 1.6; }
+.closing-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; padding: 11px 20px; border-radius: 999px; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+.btn.y { background: var(--yellow); color: #0B0A0F; }
+.btn.y:hover { background: var(--white); }
+.btn.o { border: 1px solid var(--line-3); color: var(--text); }
+.btn.o:hover { border-color: var(--lilac); color: var(--white); }
+.home-footer { margin-top: 4rem; }
+.foot-links { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 22px; margin-bottom: 10px; }
+.foot-links a { color: var(--body); }
+.foot-links a:hover { color: var(--yellow); }
+
+/* Floating section pill */
+.sec-pill { position: fixed; left: 50%; bottom: 20px; transform: translate(-50%, 24px); opacity: 0; pointer-events: none; z-index: 90; transition: opacity .25s, transform .25s; }
+.sec-pill.show { opacity: 1; transform: translate(-50%, 0); pointer-events: auto; }
+.sec-pill > button { display: inline-flex; align-items: center; gap: 10px; padding: 10px 16px 10px 12px; border-radius: 999px; background: rgba(13,11,20,.92); border: 1px solid var(--line-3); color: var(--text); font-size: 13px; font-weight: 500; box-shadow: 0 16px 40px -12px rgba(0,0,0,.7); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
+.sec-pill > button i { width: 8px; height: 8px; border-radius: 50%; background: var(--yellow); }
+.sec-pill > button svg { width: 12px; height: 12px; color: var(--dim); transition: transform .2s; }
+.sec-pill.open > button svg { transform: rotate(180deg); }
+.sec-menu { position: absolute; bottom: calc(100% + 8px); left: 50%; transform: translateX(-50%); min-width: 220px; padding: 6px; border-radius: 14px; background: rgba(13,11,20,.96); border: 1px solid var(--line-2); display: none; box-shadow: 0 20px 50px -14px rgba(0,0,0,.8); }
+.sec-pill.open .sec-menu { display: block; }
+.sec-menu a { display: block; padding: 9px 12px; border-radius: 9px; font-size: 13px; color: var(--body); }
+.sec-menu a:hover, .sec-menu a[aria-current="true"] { background: rgba(213,165,227,.1); color: var(--white); }
+
+@media (max-width: 1000px) {
+  .home-main .ai-view { padding-top: 2.5rem; }
+  .term-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  .routes, .latest, .ai-tools, .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .route.lead { grid-row: auto; grid-column: 1 / -1; }
+  .videos, .events { grid-template-columns: minmax(0, 1fr); }
+  .uc-groups { columns: 1; }
+}
+@media (max-width: 640px) {
+  .home-main { padding: 0 1rem; }
+  .h-sec { padding-top: 4rem; }
+  .routes, .latest, .ai-tools, .feed-grid, .feed-grid.two { grid-template-columns: minmax(0, 1fr); }
+  .uc { grid-template-columns: 1fr; }
+  .uc button { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
+  .ev dl { grid-template-columns: 1fr 1fr; }
+  .v-item { grid-template-columns: 112px 1fr; }
+  .closing { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
+  .moment { min-height: 360px; }
+  .term-body { font-size: 12px; padding: 16px 6px 20px 14px; }
+  .term-title { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .term-body .caret { animation: none; } }
+</style>
+<script>
+  window.va = window.va || function () { (window.vaq = window.vaq || []).push(arguments); };
+</script>
+</head>
+<body>
+<div class="page-glow" aria-hidden="true"></div>
+<canvas id="starfield" aria-hidden="true"></canvas>
+<header class="site-header" id="site-header">
+  <a class="logo" href="/home">Build on Canton</a>
+  <nav class="view-switch" aria-label="Developer Hub views"><a href="/home" aria-current="page">Home</a><a href="/">Tooling</a></nav>
+  <div class="header-actions">
+    <a class="header-btn outline" href="https://github.com/canton-network-devs/Canton-Developer-Hub/issues/new?assignees=&labels=bad+tool+report&template=&title=%5BBad+Tool+Report%5D+Tool+Name+Here&body=%23%23+Tool+Report%0A%0A**Tool+name:**%20%0A**Issue:**%20%0A**Link+to+tool:**%20%0A**Additional+context:**%20" target="_blank" rel="noopener">Report a tool</a>
+    <a class="header-btn halffilled" href="https://docs.canton.network" target="_blank" rel="noopener">Docs</a>
+    <a class="header-btn filled" href="https://github.com/canton-network-devs/Canton-Developer-Hub/blob/main/Contributing.md" target="_blank" rel="noopener">Submit your tool</a>
+  </div>
+</header>
+<div class="view-switch-bar"><nav class="view-switch" aria-label="Developer Hub views"><a href="/home" aria-current="page">Home</a><a href="/">Tooling</a></nav></div>
+
+<main class="home-main">
+  <section class="ai-view" id="ai-view" data-sec="Ask AI">
+      <div class="ai-hero">
+        <div class="ai-hero-eyebrow">Developer Hub AI</div>
+        <h2>What are you building on <em>Canton</em>?</h2>
+        <p>Ask about any idea, use case, CIP, or tool. I'll find what you need with full context from the ecosystem, along with the relevant Canton tools to use.</p>
+      </div>
+      <div class="ai-panel">
+        <div class="ai-input-row">
+          <textarea class="ai-textarea" id="ai-input" placeholder="e.g. I want to build a DEX on Canton using CIP-112 token standard with wallet integration…"></textarea>
+          <button class="ai-submit" id="ai-submit" onclick="runAISuggestion()">Ask AI</button>
+        </div>
+        <div class="ai-quick-prompts">
+          <button class="ai-quick-btn" onclick="fillPrompt('Help me build with Token Standard V2 (CIP-112)')">Token Standard V2</button>
+          <button class="ai-quick-btn" onclick="fillPrompt('What tools do I need to build a DEX on Canton?')">Build a DEX</button>
+          <button class="ai-quick-btn" onclick="fillPrompt('I want to integrate Canton wallet payments into my app')">Wallet Integration</button>
+          <button class="ai-quick-btn" onclick="fillPrompt('Help me set up a Canton local dev environment')">Local Dev Setup</button>
+        </div>
+        <div class="ai-thinking" id="ai-thinking">
+          <div class="ai-dot"></div><div class="ai-dot"></div><div class="ai-dot"></div>
+          <span>Thinking…</span>
+        </div>
+        <div class="ai-cip-context" id="ai-cip-context">
+          <div class="ai-cip-context-dot"></div>
+          <span id="ai-cip-context-text"></span>
+        </div>
+        <div class="ai-response" id="ai-response"></div>
+        <div class="ai-actions" id="ai-actions">
+          <span id="ai-rate-label">Was this helpful?</span>
+          <button type="button" class="ai-action-btn" data-rate="up" aria-label="Helpful answer">👍</button>
+          <button type="button" class="ai-action-btn" data-rate="down" aria-label="Unhelpful answer">👎</button>
+          <span class="sep"></span>
+          <button type="button" class="ai-action-btn" id="ai-copy">Copy answer</button>
+        </div>
+      </div>
+    <a class="browse-link" href="/#tools">Or browse all <strong id="tool-total">the</strong> tools yourself
+      <svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M2 6h8M6.5 2.5L10 6l-3.5 3.5"/></svg>
+    </a>
+  </section>
+
+  <div class="wrap">
+    <!-- Terminal quickstart -->
+    <section class="h-sec" id="start" data-sec="Quickstart">
+      <div class="term-grid">
+        <div class="term-copy">
+          <h2>From zero to a running Daml project in a few commands</h2>
+          <p><code>dpm</code> is the Canton package manager. Install it, start a multi-party workflow from a template, test it, then deploy it to a full local Canton network.</p>
+          <div class="term-links">
+            <a href="https://docs.canton.network/sdks-tools/cli-tools/dpm" target="_blank" rel="noopener">DPM command reference <span>docs</span></a>
+            <a href="https://docs.canton.network/appdev/quickstart" target="_blank" rel="noopener">CN QuickStart reference app <span>docs</span></a>
+            <a href="https://github.com/canton-network-devs/Canton-Builder-Tool" target="_blank" rel="noopener">Canton Builder Tool, LocalNet in one command <span>github</span></a>
+          </div>
+        </div>
+        <div>
+          <div class="terminal">
+            <div class="term-bar">
+              <div class="term-dots" aria-hidden="true"><i></i><i></i><i></i></div>
+              <span class="term-title" aria-hidden="true">my-workflow — zsh</span>
+              <button type="button" class="term-copy-btn" id="term-copy">Copy all</button>
+            </div>
+            <div class="term-body" id="term-body" aria-label="Quickstart commands"></div>
+          </div>
+          <div class="term-note" id="term-note"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Persona routes -->
+    <section class="h-sec" id="routes" data-sec="Pick your route">
+      <div class="h-head">
+        <div><h2>Start from what you already know</h2><p>Short, ordered routes through the docs for where you're coming from.</p></div>
+        <a class="h-more" href="https://github.com/canton-network-devs/awesome-canton#start-here-pick-your-route" target="_blank" rel="noopener">All 8 routes in Awesome Canton <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="routes">
+        <div class="h-card route lead">
+          <div class="route-from">From Ethereum / Solidity</div>
+          <h3>Ethereum to Canton</h3>
+          <p>Privacy is the default on Canton: you declare who can see each contract. This route maps what you already know from Solidity to Daml, then gets you shipping.</p>
+          <ol>
+            <li><a href="https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs" target="_blank" rel="noopener">Canton for Ethereum Developers</a></li>
+            <li><a href="https://docs.canton.network/overview/learn/privacy-model" target="_blank" rel="noopener">Privacy Model</a></li>
+            <li><a href="https://docs.canton.network/appdev/modules/m3-dev-environment" target="_blank" rel="noopener">Module 3: Daml Smart Contracts</a></li>
+            <li><a href="https://docs.canton.network/appdev/modules/m4-building-apps-intro" target="_blank" rel="noopener">Module 4: Building Applications</a></li>
+          </ol>
+          <a class="route-go" href="https://docs.canton.network/appdev/modules/m2-canton-for-ethereum-devs" target="_blank" rel="noopener">Start the Ethereum route <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <a class="h-card route" href="https://github.com/canton-network-devs/awesome-canton#im-coming-from-solana-cosmos-etc" target="_blank" rel="noopener">
+          <div class="route-from">From Solana, Cosmos and others</div>
+          <h3>Solana to Canton</h3>
+          <span class="soon">Full guide coming soon</span>
+          <p>Until it lands: how a network of networks differs from one global state machine, and the Canton MCP to guide you from your stack.</p>
+          <span class="route-go">Follow the route <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
+        <a class="h-card route" href="https://docs.canton.network/overview/understand/five-minute-overview" target="_blank" rel="noopener">
+          <div class="route-from">New to blockchain</div>
+          <h3>Learn the model first</h3>
+          <p>Parties, contracts, validators and synchronizers, in plain terms, before you touch code.</p>
+          <span class="route-go">Five-minute overview <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
+        <a class="h-card route" href="https://docs.canton.network/integrations/overview" target="_blank" rel="noopener">
+          <div class="route-from">Wallets, exchanges, custody</div>
+          <h3>Integrate with Canton</h3>
+          <p>Pick the integration path for your product, then connect dApps to wallets with the Wallet Gateway.</p>
+          <span class="route-go">Integrations overview <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
+        <a class="h-card route" href="https://docs.canton.network/global-synchronizer/understand/introduction" target="_blank" rel="noopener">
+          <div class="route-from">Node operators</div>
+          <h3>Run a validator</h3>
+          <p>What running a node involves, the roles and responsibilities, and how onboarding and sponsorship work.</p>
+          <span class="route-go">Node operations <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Latest tools -->
+    <section class="h-sec" id="latest" data-sec="Latest tools">
+      <div class="h-head">
+        <div><h2>Just added to the hub</h2><p>The newest tools from the ecosystem directory.</p></div>
+        <a class="h-more" href="/#tools">Browse all <span id="tool-total-2"></span> tools <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="latest" id="latest-tools">
+        <div class="card card-skel"></div><div class="card card-skel"></div><div class="card card-skel"></div>
+      </div>
+    </section>
+
+    <!-- AI-native -->
+    <section class="h-sec" id="ai-native" data-sec="Build with AI">
+      <div class="h-head">
+        <div><h2>Give your AI assistant real Canton knowledge</h2><p>Open-source tools from the Canton Foundation for Claude, Cursor, Codex and other coding assistants.</p></div>
+      </div>
+      <div class="ai-tools">
+        <div class="h-card lift ai-tool">
+          <h3>Canton MCP server</h3>
+          <p>Answers Canton and Daml questions inside your editor, reviews your code, and guides you based on the stack you're coming from.</p>
+          <div class="try"><span>Try asking</span>I'm a Solidity dev, how do I start building on Canton?</div>
+          <div class="cmd"><code>npx @canton-network-devs/canton-mcp-server install</code><button type="button" data-copy="npx @canton-network-devs/canton-mcp-server install">Copy</button></div>
+          <div class="links"><a href="https://github.com/canton-network-devs/Build-on-Canton-MCP" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="h-card lift ai-tool">
+          <h3>CF Daml Skill</h3>
+          <p>Teaches your assistant to write correct Daml: catches authorization errors, knows the Canton 3.5 to 3.7 specifics, and reviews code against proven patterns.</p>
+          <div class="cmd"><code>npx @canton-network-devs/cf-daml-skill</code><button type="button" data-copy="npx @canton-network-devs/cf-daml-skill">Copy</button></div>
+          <div class="links"><a href="https://github.com/canton-network-devs/CF-Daml-Skill" target="_blank" rel="noopener">GitHub</a></div>
+        </div>
+        <div class="h-card lift ai-tool">
+          <h3>llms.txt</h3>
+          <p>Plain-text indexes an assistant can read in one fetch: every tool on this hub, and every page of the Canton Network docs.</p>
+          <div class="cmd"><code>curl https://dev-hub.canton.foundation/llms.txt</code><button type="button" data-copy="curl https://dev-hub.canton.foundation/llms.txt">Copy</button></div>
+          <div class="links"><a href="/llms.txt" target="_blank" rel="noopener">Dev Hub llms.txt</a><a href="https://docs.canton.network/llms.txt" target="_blank" rel="noopener">Docs llms.txt</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Use cases -->
+    <section class="h-sec" id="ideas" data-sec="What to build">
+      <div class="h-head">
+        <div><h2>Know how to build, wondering what to build?</h2><p>Use cases the Canton ecosystem is asking for, grounded in what's already live on the network. Ask the AI how you'd build any of them.</p></div>
+        <a class="h-more" href="https://github.com/canton-network-devs/awesome-canton#use-case-ideas-to-build" target="_blank" rel="noopener">Full list in Awesome Canton <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="uc-groups" id="uc-groups"></div>
+    </section>
+
+    <!-- Ecosystem feed -->
+    <section class="h-sec" id="network" data-sec="Network updates">
+      <div class="h-head">
+        <div><h2>What's moving on the network</h2><p>The newest standard, the newest funded proposals, and posts from the Canton Foundation DevRel team.</p></div>
+      </div>
+      <div class="feed-grid" id="feed-grid">
+        <div class="h-card feed-col">
+          <h3>Latest CIP</h3>
+          <div id="home-cips"><div class="h-empty">Loading…</div></div>
+          <a class="h-more" href="https://github.com/canton-foundation/cips" target="_blank" rel="noopener">All CIPs <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="h-card feed-col">
+          <h3>New Dev Fund proposals</h3>
+          <div id="home-devfund"><div class="h-empty">Loading…</div></div>
+          <a class="h-more" href="https://github.com/canton-foundation/canton-dev-fund/tree/main/proposals" target="_blank" rel="noopener">All proposals <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+        <div class="h-card feed-col" id="reads-col" hidden>
+          <h3>From the DevRel desk</h3>
+          <div id="home-reads"></div>
+          <a class="h-more" href="/blog">All posts <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured projects (home.json) -->
+    <section class="h-sec" id="featured" data-sec="Featured projects" hidden>
+      <div class="h-head">
+        <div><h2>Highlighted in the ecosystem</h2><p>Apps and infrastructure live on Canton, picked by the Canton Foundation DevRel team.</p></div>
+        <a class="h-more" href="https://github.com/canton-network-devs/Canton-Developer-Hub/blob/page/content/HOME-CONTENT.md#highlight-an-app" target="_blank" rel="noopener">Suggest a project <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="featured" id="featured-list"></div>
+    </section>
+
+    <!-- Videos -->
+    <section class="h-sec" id="watch" data-sec="Videos">
+      <div class="h-head">
+        <div><h2>Watch and build along</h2><p>Short builder videos from the Canton Foundation channel.</p></div>
+        <a class="h-more" href="https://www.youtube.com/channel/UC5Xt611-4AhcGTmlOaPlIQg" target="_blank" rel="noopener">YouTube channel <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+      </div>
+      <div class="videos" id="videos">
+        <div class="h-card player"><div class="player-frame"></div><div class="player-info"><h3 id="player-title">Loading videos…</h3><div id="player-date"></div></div></div>
+        <div class="v-list" id="v-list"></div>
+      </div>
+    </section>
+
+    <!-- Infographics (home.json) -->
+    <section class="h-sec" id="graphics" data-sec="Infographics" hidden>
+      <div class="h-head">
+        <div><h2>Canton at a glance</h2><p>Visual explainers you can share with your team.</p></div>
+      </div>
+      <div class="graphics" id="graphics-list"></div>
+    </section>
+
+    <!-- Events + moments -->
+    <section class="h-sec" id="events" data-sec="Events" hidden>
+      <div class="h-head">
+        <div><h2>Meet the builders</h2><p>Where the Canton developer community gets together.</p></div>
+      </div>
+      <div class="events" id="events-grid">
+        <div class="ev-list" id="ev-list"></div>
+        <div class="moment" id="moment" hidden></div>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div>
+        <h2>Built something for Canton developers?</h2>
+        <p>List it on the Developer Hub so builders can find it, or apply to the Dev Fund to grow it.</p>
+      </div>
+      <div class="closing-actions">
+        <a class="btn y" href="https://github.com/canton-network-devs/Canton-Developer-Hub/blob/main/Contributing.md" target="_blank" rel="noopener">Submit your tool</a>
+        <a class="btn o" href="https://github.com/canton-foundation/canton-dev-fund" target="_blank" rel="noopener">Explore the Dev Fund</a>
+      </div>
+    </section>
+  </div>
+</main>
+<footer class="site-footer home-footer">
+  <div class="foot-links">
+    <a href="https://docs.canton.network" target="_blank" rel="noopener">Docs</a>
+    <a href="https://forum.canton.network" target="_blank" rel="noopener">Forum</a>
+    <a href="https://github.com/canton-network-devs" target="_blank" rel="noopener">GitHub</a>
+    <a href="https://github.com/canton-network-devs/awesome-canton" target="_blank" rel="noopener">Awesome Canton</a>
+    <a href="/blog">Blog</a>
+    <a href="/llms.txt">llms.txt</a>
+  </div>
+  Maintained by <a href="https://canton.foundation/" target="_blank" rel="noopener noreferrer">Canton Foundation</a> DevRel.
+</footer>
+<div class="sec-pill" id="sec-pill">
+  <div class="sec-menu" id="sec-menu" role="menu"></div>
+  <button type="button" id="sec-pill-btn" aria-expanded="false" aria-controls="sec-menu"><i></i><span id="sec-pill-label">Ask AI</span><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 7.5L6 4.5l3 3"/></svg></button>
+</div>
+<script>const TOOLS_URL          = "https://raw.githubusercontent.com/canton-network-devs/Canton-Developer-Hub/refs/heads/main/Github%20Page/tools.json";
+const GISCUS_REPO        = "canton-network-devs/Canton-Developer-Hub";
+const GISCUS_REPO_ID     = "R_kgDOROGJ0g";
+const GISCUS_CATEGORY    = "Tools";
+const GISCUS_CATEGORY_ID = "DIC_kwDOROGJ0s4C95t0";
+const GISCUS_ORIGIN      = "https://giscus.app";
+const AI_PROXY_URL       = "/api/suggest";
+let TOOLS = [];
+let currentSlug = null, REACTION_COUNTS = {};
+let compareSelected = [];
+let activeType = 'all', activeCat = 'all', searchQ = '';
+const $ = id => document.getElementById(id);
+function on(id, ev, fn) {
+  const el = $(id);
+  if (el) el.addEventListener(ev, fn);
+  else console.warn(`[devhub] #${id} not found — listener skipped`);
+}
+function setHTML(id, html) {
+  const el = $(id);
+  if (el) el.innerHTML = html;
+}
+function escapeHTML(s) {
+  return String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function track(name, data) {
+  try {
+    if (typeof window.va !== 'function') return;
+    const clean = {};
+    Object.entries(data || {}).slice(0, 2).forEach(([k, v]) => { clean[k] = typeof v === 'string' ? v.slice(0, 100) : v; });
+    window.va('event', Object.keys(clean).length ? { name, data: clean } : { name });
+  } catch (e) {}
+}
+let promptSource = 'typed';
+const PAGE_LOADED = Date.now();
+function timeBucket(ms) {
+  const s = ms / 1000;
+  return s < 10 ? '<10s' : s < 30 ? '10-30s' : s < 60 ? '30-60s' : s < 180 ? '1-3m' : '3m+';
+}
+const FIRST_ACTION_EVENTS = new Set(['AI Question','Quick Prompt','Tool Search','Tool Filter','Tool Link','Helpful Click','Compare Opened','Feed Click','Browse Tools Click','AI Tool Chip','Header Click']);
+let firstActionDone = false;
+const _track = track;
+track = function (name, data) {
+  _track(name, data);
+  if (!firstActionDone && FIRST_ACTION_EVENTS.has(name)) {
+    firstActionDone = true;
+    _track('First Action', { action: name, after: timeBucket(Date.now() - PAGE_LOADED) });
+  }
+};
+const TOPIC_KEYWORDS = {
+  'Dev Fund':           /\b(dev ?fund|grants?|funding|milestones?|proposals?)\b/i,
+  'SDKs':               /\b(sdks?|librar(y|ies)|npm|packages?)\b/i,
+  'APIs':               /\b(apis?|endpoints?|json api|ledger api|grpc|rest|scan api)\b/i,
+  'AI Tools':           /\b(ai|mcp|claude|llms?|agents?|agentic|skills?|cursor|copilot)\b/i,
+  'Wallet Integration': /\b(wallets?|walletconnect|signing|signer|custody)\b/i,
+  'Local Dev':          /\b(local ?net|local|docker|quickstart|setup|set up|environment|devnet)\b/i,
+  'Smart Contract Dev': /\b(daml|smart contracts?|templates?|choices?|dars?|dpm)\b/i,
+  'Data & Indexing':    /\b(pqs|index(ing|er)?|query|queries|explorer|analytics)\b/i,
+  'Identity':           /\b(identity|kyc|credentials?|dids?)\b/i,
+  'Getting Started':    /\b(start(ed|ing)?|beginner|learn|tutorial|new to|intro(duction)?)\b/i,
+  'Tokens':             /\b(tokens?|token standard|stablecoins?|canton coin|cc|dvp|settlement)\b/i,
+  'Use case: DeFi':     /\b(dex|swaps?|amm|lending|defi|liquidity|trading)\b/i,
+};
+function classifyQuestion(text, cipNums) {
+  const matches = Object.entries(TOPIC_KEYWORDS).filter(([, re]) => re.test(text)).map(([k]) => k);
+  let topic = 'General';
+  if (cipNums && cipNums.length) topic = 'CIP';
+  else if (matches.includes('Dev Fund')) topic = 'Dev Fund';
+  else if (matches.length) topic = 'Tool category';
+  const cips = (cipNums || []).map(c => 'CIP-' + c.replace(/\D/g, '').padStart(4, '0'));
+  const keywords = [...cips, ...matches.filter(m => !(topic === 'Dev Fund' && m === 'Dev Fund'))];
+  return { topic, keywords: keywords.length ? keywords.join(', ') : 'none' };
+}
+let lastAnswer = null;
+function markAnswerUsed(via) {
+  if (!lastAnswer || lastAnswer.used) return;
+  const elapsed = Date.now() - lastAnswer.shownAt;
+  if (elapsed > 60000) return;
+  lastAnswer.used = true;
+  track('AI Answer Used', { via, after: timeBucket(elapsed) });
+}
+(function() {
+  const bar = $('disclaimer-bar');
+  const hdr = $('site-header');
+  const side = $('sidebar');
+  if (!bar || !hdr) return;
+  function setTop(h) {
+    hdr.style.top = h + 'px';
+    if (side) side.style.top = (h + 56) + 'px';
+    document.documentElement.style.setProperty('--stick-top', (h + 56) + 'px');
+  }
+  function sync() { setTop(bar.style.display === 'none' ? 0 : bar.offsetHeight); }
+  sync(); window.addEventListener('resize', sync);
+  on('disclaimer-close', 'click', () => { track('Disclaimer Dismissed', { after: timeBucket(Date.now() - PAGE_LOADED) }); bar.style.display = 'none'; setTop(0); });
+})();
+function slugify(n) { return 'tool-' + n.toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/(^-|-$)/g,''); }
+function formatDate(s) { if(!s) return null; const d=new Date(s); return isNaN(d)?null:d.toLocaleDateString('en-US',{month:'short',year:'numeric'}); }
+function fillPrompt(text) {
+  promptSource = 'quick prompt';
+  track('Quick Prompt', { prompt: text });
+  const input = $('ai-input');
+  if (!input) return;
+  input.value = text;
+  input.focus();
+}
+function isStale(s) { if(!s) return false; const d=new Date(s); if(isNaN(d)) return false; const a=new Date(); a.setMonth(a.getMonth()-6); return d<a; }
+const EXT = `<svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 2H2a1 1 0 00-1 1v7a1 1 0 001 1h7a1 1 0 001-1V7M8 1h3m0 0v3m0-3L5 7"/></svg>`;
+async function loadCIPList(list, limit) {
+  const res = await fetch(`/api/cips?list=${list}&limit=${limit}`);
+  const data = await res.json();
+  if (!res.ok || !data.items || !data.items.length) throw new Error(data.error || 'No items');
+  return data.items;
+}
+function fmtDate(d, opts) {
+  const dt = new Date(typeof d === 'number' ? d * 1000 : d);
+  return isNaN(dt) ? '' : dt.toLocaleDateString('en-US', opts);
+}
+async function fetchCIPAnnounce() {
+  const feed = $('cip-announce-feed');
+  if (!feed) return;
+  try {
+    const items = await loadCIPList('announce', 1);
+    feed.innerHTML = items.map(item => {
+      const title = item.title || '';
+      const cipMatch = title.match(/CIP[-\s]?(\d+)/i);
+      const cipNum = cipMatch ? `CIP-${cipMatch[1].padStart(4,'0')}` : '';
+      const displayTitle = title.replace(/^CIP[-\s]?\d+[:\s]*/i, '').trim();
+      const dateStr = fmtDate(item.date, {month:'short', day:'numeric', year:'numeric'});
+      return `<a class="glass-card-link" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer">
+        <div class="glass-card cip-card">
+          ${cipNum ? `<div class="cip-number">${cipNum}</div>` : ''}
+          <div class="cip-title">${escapeHTML(displayTitle || title)}</div>
+          <div class="cip-meta">
+            <span class="cip-date">${dateStr}</span>
+            <span class="cip-badge">Approved</span>
+          </div>
+        </div>
+      </a>`;
+    }).join('');
+  } catch(e) {
+    track('Load Error', { source: 'cip feed', reason: e.message });
+    feed.innerHTML = '<div class="feed-loading">Could not load CIPs.</div>';
+  }
+}
+async function fetchDevFundApprovals() {
+  const feed = $('devfund-feed');
+  if (!feed) return;
+  try {
+    const res = await fetch('https://api.github.com/repos/canton-foundation/canton-dev-fund/commits?path=proposals&per_page=10', { headers: { 'Accept': 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const commits = await res.json();
+    const approvals = commits.filter(c => {
+      const msg = c.commit.message.toLowerCase();
+      return !msg.startsWith('update readme') && !msg.startsWith('initial commit');
+    }).slice(0, 2);
+    if (!approvals.length) { feed.innerHTML = '<div class="devfund-error">No recent approvals.</div>'; return; }
+    feed.innerHTML = approvals.map(c => {
+      const msg = c.commit.message.split('\n')[0];
+      const dateStr = new Date(c.commit.author.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+      const name = msg.replace(/^merge pull request #\d+[^:]*:\s*/i,'').replace(/^add\s+/i,'').replace(/^approved:\s*/i,'').replace(/\.md$/i,'').trim();
+      return `<a class="devfund-card" href="${c.html_url}" target="_blank" rel="noopener noreferrer">
+        <div class="devfund-card-top"><span class="devfund-name">${escapeHTML(name)}</span><span class="devfund-badge">Approved</span></div>
+        <div class="devfund-date">${dateStr}</div>
+      </a>`;
+    }).join('');
+  } catch(e) {
+    track('Load Error', { source: 'dev fund feed', reason: e.message });
+    feed.innerHTML = '<div class="devfund-error">Could not load approvals.</div>';
+  }
+}
+async function fetchAllReactionCounts() {
+  try {
+    const res = await fetch('https://api.github.com/repos/canton-network-devs/Canton-Developer-Hub/discussions?per_page=100', { headers: { 'Accept': 'application/vnd.github+json' } });
+    if (!res.ok) return;
+    const d = await res.json();
+    d.forEach(t => { const c = t.reactions?.total_count||0; if(c>0) REACTION_COUNTS[t.title]=c; });
+    Object.entries(REACTION_COUNTS).forEach(([s,c]) => updateBadge(s,c));
+  } catch(e) {}
+}
+function updateBadge(slug, count) {
+  const el = document.querySelector(`.reaction-count[data-slug="${slug}"]`);
+  if (!el) return;
+  el.querySelector('.rc-num').textContent = count;
+  if (count > 0) el.classList.add('visible');
+}
+async function fetchYouTube() {
+  const feed = $('youtube-feed');
+  if (!feed) return;
+  try {
+    const res = await fetch('/api/youtube?limit=2');
+    const data = await res.json();
+    if (!res.ok || !data.items || !data.items.length) throw new Error(data.error || 'No items');
+    feed.innerHTML = data.items.map(v => {
+      const thumb = `https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg`;
+      const title = escapeHTML(v.title);
+      const dateStr = v.date ? new Date(v.date).toLocaleDateString('en-US', {month:'short',day:'numeric',year:'numeric'}) : '';
+      return `<a class="video-card" href="${escapeHTML(v.link)}" target="_blank" rel="noopener">
+        <img class="video-thumb" src="${thumb}" alt="" loading="lazy" onerror="this.style.display='none'">
+        <div class="video-info">
+          <div class="video-badge">YouTube</div>
+          <div class="video-title">${title}</div>
+          <div class="video-date">${dateStr}</div>
+        </div>
+      </a>`;
+    }).join('');
+  } catch(e) {
+    track('Load Error', { source: 'youtube feed', reason: e.message });
+    feed.innerHTML = '<div class="feed-loading">Could not load videos.</div>';
+  }
+}
+function renderNewTools() {
+  const feed = $('new-tools-feed');
+  if (!feed) return;
+  const sorted = [...TOOLS].filter(t => t.last_updated).sort((a,b) => new Date(b.last_updated) - new Date(a.last_updated)).slice(0,2);
+  if (!sorted.length) { feed.innerHTML = '<div class="feed-loading">No recent tools.</div>'; return; }
+  feed.innerHTML = sorted.map(t => `
+    <div class="new-tool-card">
+      <div class="new-tool-top"><span class="new-tool-name">${escapeHTML(t.name)}</span><span class="new-badge">New</span></div>
+      <div class="new-tool-desc">${escapeHTML(t.desc)}</div>
+    </div>
+  `).join('');
+}
+function detectCIP(text) {
+  const matches = text.match(/CIP[-\s]?(\d+)/gi);
+  if (!matches) return null;
+  return [...new Set(matches.map(m => m.replace(/\s/g, '-').toUpperCase()))];
+}
+async function fetchCIPContext(cipNumbers) {
+  const results = await Promise.all(cipNumbers.slice(0, 2).map(async cip => {
+    try {
+      const num = cip.replace(/\D/g, '');
+      const res = await fetch(`/api/cip-context?cip=${num}`);
+      if (!res.ok) return null;
+      return await res.json();
+    } catch (e) { return null; }
+  }));
+  return results.filter(Boolean);
+}
+function cipContextBlock(c) {
+  if (!c.found) {
+    return `=== ${c.cip} ===\nNOT FOUND in the canton-foundation/cips repository. Say so plainly; do not invent its contents or status.\n`;
+  }
+  let block = `=== ${c.cip}: ${c.title} ===
+Formal status (CIP header): ${c.status || 'unknown'}
+Type: ${c.type || 'unknown'} | Created: ${c.created || 'unknown'} | Approved: ${c.approved || 'not approved'}
+CIP document: ${c.url}
+
+ABSTRACT:
+${c.abstract || '(none)'}
+`;
+  if (c.motivation) block += `\nMOTIVATION (excerpt):\n${c.motivation}\n`;
+  if (c.headings && c.headings.length) block += `\nSECTIONS IN THE CIP: ${c.headings.join(' | ')}\n`;
+  if (c.mentions && c.mentions.length) {
+    block += `\nMESSAGES MENTIONING ${c.cip} ON THE CIP MAILING LISTS (newest first):\n`;
+    c.mentions.forEach(m => { block += `- [${m.list}, ${m.date || 'undated'}] ${m.subject}: ${m.snippet}\n`; });
+  } else {
+    block += `\nMESSAGES ON THE CIP MAILING LISTS: none found.\n`;
+  }
+  return block;
+}
+async function callGroq(prompt, cipContext) {
+  const body = { prompt };
+  if (cipContext && cipContext.length) body.cipContext = cipContext;
+  const res = await fetch(AI_PROXY_URL, {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body)
+  });
+  const data = await res.json();
+  if (!res.ok || data.error) throw new Error(data.error || `Request failed (${res.status})`);
+  const content = data.content || '';
+  return data.truncated
+    ? content + '\n\n[Answer cut off at the length limit — ask about one part, e.g. just the status or just the tools, for the full detail.]'
+    : content;
+}
+async function runAISuggestion() {
+  const inputEl = $('ai-input');
+  const input = inputEl ? inputEl.value.trim() : '';
+  if (!input) return;
+  const submit = $('ai-submit'), thinking = $('ai-thinking'), response = $('ai-response');
+  const ctxBox = $('ai-cip-context'), ctxText = $('ai-cip-context-text');
+  submit.disabled = true;
+  thinking.classList.add('visible');
+  response.classList.remove('visible');
+  response.textContent = '';
+  ctxBox.classList.remove('visible');
+  resetAnswerActions();
+  const cipNums = detectCIP(input);
+  let cipContext = null;
+  const { topic, keywords } = classifyQuestion(input, cipNums);
+  track('AI Question', { topic, keywords });
+  promptSource = 'typed';
+  if (cipNums && cipNums.length) {
+    ctxText.textContent = `Loading CIP context: ${cipNums.join(', ')}…`;
+    ctxBox.classList.add('visible');
+    cipContext = await fetchCIPContext(cipNums);
+    const found = cipContext.filter(c => c.found);
+    cipContext.filter(c => !c.found).forEach(c => track('CIP Not Found', { cip: c.cip }));
+    ctxText.textContent = found.length
+      ? `Context loaded: ${found.map(c => `${c.cip} (${c.status || 'status unknown'}, ${c.mentions?.length || 0} list mentions)`).join(', ')} + tool catalogue`
+      : `Couldn't find ${cipNums.join(', ')} in the CIP repo, answering from tool catalogue`;
+  }
+  const toolList = TOOLS.map(t => `- ${t.name} (${t.category}, ${t.type}): ${(t.desc||'').slice(0,100)}`).join('\n');
+  const hasCIP = cipContext && cipContext.length;
+  let prompt = `You are a Canton Network developer advisor embedded in the Canton Developer Hub. A developer wrote:\n\n"${input}"\n\n`;
+
+  if (hasCIP) {
+    prompt += `Grounded context for the CIP(s) they mentioned:\n\n${cipContext.map(cipContextBlock).join('\n')}\n`;
+    prompt += `Answer in exactly this order:
+
+1. CIP OVERVIEW: For each CIP, a header line "CIP-XXXX: Title", then 2-4 sentences in plain language on what it standardises and why it matters to a builder. Use only the abstract/motivation above.
+
+2. STATUS: For each CIP, three short lines:
+   Formal status: the header Status and Approved date exactly as given.
+   On the mailing lists: what the cip-announce / cip-discuss messages say about approval, implementation or rollout, with the date of the message you rely on. If there are none, say no list messages were found.
+   MainNet: say it is live on MainNet ONLY if a mailing-list message above explicitly says it is deployed or live on MainNet, citing that message's date. Otherwise write: "Not confirmed in the CIP sources — check the latest Splice release notes." Never infer MainNet deployment from "Approved" or "Active" alone.
+
+3. TOOLS TO BUILD WITH IT: Recommend 3-6 tools from the list below that fit this CIP and the developer's goal, one or two sentences each on how it helps.
+`;
+  } else {
+    prompt += `Recommend the most relevant tools from the list below and explain briefly why each fits their use case. Be specific and concise. Mention 3-6 tools max.\n\n`;
+  }
+  prompt += `Formatting: plain text only. Do not use asterisks, underscores, or # for formatting. Put section titles on their own line.
+IMPORTANT: Whenever you mention a tool name, wrap it in double square brackets like this: [[Tool Name]]. Use the exact tool name from the list. Only recommend tools from this list.
+
+Available tools:
+${toolList}`;
+  try {
+    const text = await callGroq(prompt, cipContext);
+    const cleaned = escapeHTML(text.replace(/\*\*/g,'').replace(/(^|\s)[*_]([^*_\n]+)[*_](?=\s|[.,;:]|$)/gm,'$1$2').replace(/^#{1,4}\s*/gm,''));
+    const rendered = cleaned.replace(/\[\[([^\]]+)\]\]/g, (match, name) => {
+      return `<button class="ai-tool-chip" data-tool-name="${name}">${name}</button>`;
+    });
+    response.innerHTML = rendered;
+    response.classList.add('visible');
+    lastAnswer = { topic, shownAt: Date.now(), used: false, rated: false };
+    $('ai-actions')?.classList.add('visible');
+  } catch(e) {
+    response.textContent = 'Could not connect to AI. Please try again.';
+    response.classList.add('visible');
+    track('Load Error', { source: 'ai answer', reason: e.message });
+  }
+  thinking.classList.remove('visible');
+  submit.disabled = false;
+}
+on('ai-response', 'click', e => {
+  const chip = e.target.closest('.ai-tool-chip');
+  if (!chip) return;
+  const tmp = document.createElement('textarea');
+  tmp.innerHTML = chip.dataset.toolName; 
+  const name = tmp.value;
+  track('AI Tool Chip', { tool: name });
+  markAnswerUsed('tool chip');
+  handleToolChip(slugify(name), name);
+});
+function resetAnswerActions() {
+  const bar = $('ai-actions'); if (!bar) return;
+  bar.classList.remove('visible');
+  bar.querySelectorAll('[data-rate]').forEach(b => { b.disabled = false; b.classList.remove('chosen'); });
+  const label = $('ai-rate-label'); if (label) { label.textContent = 'Was this helpful?'; label.classList.remove('ai-thanks'); }
+  const copy = $('ai-copy'); if (copy) copy.textContent = 'Copy answer';
+}
+on('ai-actions', 'click', async e => {
+  const rate = e.target.closest('[data-rate]');
+  if (rate && lastAnswer && !lastAnswer.rated) {
+    lastAnswer.rated = true;
+    track('AI Feedback', { rating: rate.dataset.rate === 'up' ? 'helpful' : 'not helpful', topic: lastAnswer.topic });
+    document.querySelectorAll('#ai-actions [data-rate]').forEach(b => { b.disabled = true; b.classList.toggle('chosen', b === rate); });
+    const label = $('ai-rate-label'); if (label) { label.textContent = 'Thanks for the feedback'; label.classList.add('ai-thanks'); }
+    return;
+  }
+  if (e.target.closest('#ai-copy')) {
+    const btn = $('ai-copy');
+    try {
+      await navigator.clipboard.writeText($('ai-response').innerText.trim());
+      btn.textContent = 'Copied';
+      track('AI Answer Copied', { topic: lastAnswer?.topic || 'unknown' });
+      markAnswerUsed('copy');
+    } catch (err) {
+      btn.textContent = 'Copy failed — select the text instead';
+    }
+    setTimeout(() => { btn.textContent = 'Copy answer'; }, 2000);
+  }
+});
+function handleToolChip(slug, name) {
+  let card = document.querySelector(`.card[data-card-slug="${slug}"]`);
+  if (!card) {
+    resetFilters(name);
+    card = document.querySelector(`.card[data-card-slug="${slug}"]`);
+  }
+  const target = card || $('tools');
+  target.scrollIntoView({ behavior: 'smooth', block: card ? 'center' : 'start' });
+  if (card) { card.classList.add('flash'); setTimeout(() => card.classList.remove('flash'), 2500); }
+}
+on('ai-input', 'keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runAISuggestion(); }
+});
+/* ───────── Hub content, kept in this branch (page) under /content ─────────
+   content/home.json        highlighted apps, event photos, infographics
+   content/blog/*.md        blog posts and reports (front matter + Markdown)
+   content/images/...       images those files point to
+   How to edit: content/HOME-CONTENT.md */
+const CONTENT_REPO = "canton-network-devs/Canton-Developer-Hub";
+const CONTENT_BASE = "/content/";
+// The site can't list a folder by itself, so the post list comes from GitHub (page branch).
+const BLOG_LIST_API = `https://api.github.com/repos/${CONTENT_REPO}/contents/content/blog?ref=page`;
+
+// Relative paths in content files ("images/x.png") resolve against /content/.
+function contentURL(p) {
+  if (!p) return '';
+  if (/^(https?:)?\/\//.test(p) || p.startsWith('/')) return p;
+  return CONTENT_BASE + p.replace(/^(\.\.?\/)+/, '').split('/').map(encodeURIComponent).join('/');
+}
+function parseFrontMatter(text) {
+  const m = text.match(/^﻿?---\s*\n([\s\S]*?)\n---\s*\n?/);
+  const meta = {};
+  if (!m) return { meta, body: text };
+  m[1].split('\n').forEach(line => {
+    const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
+    if (kv) meta[kv[1].toLowerCase()] = kv[2].trim().replace(/^["']|["']$/g, '');
+  });
+  return { meta, body: text.slice(m[0].length) };
+}
+async function loadHomeData() {
+  const res = await fetch(CONTENT_BASE + 'home.json?nocache=' + Date.now());
+  if (!res.ok) throw new Error(`home.json HTTP ${res.status}`);
+  return res.json();
+}
+// Every .md in content/blog except files starting with "_" (templates, drafts).
+async function loadPosts() {
+  const res = await fetch(BLOG_LIST_API, { headers: { 'Accept': 'application/vnd.github+json' } });
+  if (res.status === 404) return [];
+  if (!res.ok) throw new Error(`blog list HTTP ${res.status}`);
+  const files = (await res.json()).filter(f => f.type === 'file' && /\.md$/i.test(f.name) && !f.name.startsWith('_'));
+  const posts = await Promise.all(files.map(async f => {
+    try {
+      const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(f.name));
+      if (!r.ok) return null;
+      const { meta, body } = parseFrontMatter(await r.text());
+      if (!meta.title || meta.draft === 'true') return null;
+      return { slug: f.name.replace(/\.md$/i, ''), ...meta, body };
+    } catch (e) { return null; }
+  }));
+  return posts.filter(Boolean).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+}
+function postHref(p) { return p.link ? p.link : '/blog?post=' + encodeURIComponent(p.slug); }
+/* ───────────── Home view ───────────── */
+const EVENTS_URL = "https://raw.githubusercontent.com/canton-network-devs/Dev-events/refs/heads/main/events.json";
+const ARROW = `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg>`;
+const USE_CASES = [
+ {
+  "group": "Institutional capital markets",
+  "items": [
+   {
+    "title": "Collateral management, mobility and financing",
+    "what": "Build collateral eligibility, optimization, margin-call and automated substitution workflows across tokenized Treasuries, bonds, MMFs and deposits. Enable collateral to be pledged, transferred, substituted and released across custodians and financial institutions for repo, securities lending and derivatives margin, with integration into existing custody and settlement infrastructure."
+   },
+   {
+    "title": "OTC derivatives lifecycle and margin management",
+    "what": "Automate trade confirmation, exposure calculation, collateral thresholds, variation and initial margin calls, dispute resolution and settlement across bilateral derivatives portfolios. Integrate ISDA/CSA terms, valuation data and eligible collateral to reduce reconciliation and manual margin operations."
+   },
+   {
+    "title": "Tokenized fund operations middleware",
+    "what": "This covers transfer agency, subscriptions and redemptions, 24/7 redemption into USDCx or USD1, and MMF units used as collateral."
+   },
+   {
+    "title": "Non-USD cash and FX PvP",
+    "what": "Almost all live cash on Canton is USD. EUR, GBP and JPY tokenized deposits or stablecoins, plus payment-versus-payment FX, would unlock cross-border repo properly."
+   },
+   {
+    "title": "Securities lending marketplace",
+    "what": "DTCC's July production event already included securities lending alongside collateral and repo. No dedicated app yet handles locate, borrow, recall, rebates and corporate-action passthrough on tokenized equities & Treasuries, On-chain asset servicing & Corporate actions infrastructure."
+   }
+  ]
+ },
+ {
+  "group": "Payments and treasury",
+  "items": [
+   {
+    "title": "Corporate treasury and private B2B payments",
+    "what": "Use cases include payroll, B2B payments & Remittances, invoice-to-settlement, and idle-cash sweeps into tokenized MMFs."
+   }
+  ]
+ },
+ {
+  "group": "Onchain markets and DeFi",
+  "items": [
+   {
+    "title": "Credit and risk primitives",
+    "what": "Lending needs liquidation engines, oracle-aware risk parameters, and rating-aware collateral haircuts for RWAs."
+   },
+   {
+    "title": "Prime brokerage and cross-venue margin",
+    "what": "A portfolio-margin layer could net exposures across spot, perps and loans, so a market maker posts collateral once."
+   },
+   {
+    "title": "Liquidity routing and aggregation",
+    "what": "Build a swap and route aggregator across Canton DEXs."
+   }
+  ]
+ },
+ {
+  "group": "Compliance, data and infrastructure",
+  "items": [
+   {
+    "title": "Reusable credentials, KYC and Travel Rule services",
+    "what": "This means a credential layer other apps can query instead of re-KYCing everyone. Bank caution about permissionless exposure is real."
+   },
+   {
+    "title": "Regulatory reporting, audit and accounting",
+    "what": "Build regulator and auditor views using selective disclosure, sub-ledger exports for fund admins, and PQS-backed reconciliation and tax reporting."
+   }
+  ]
+ }
+];
+
+// On Home, an AI tool chip opens the Tooling view filtered to that tool.
+function handleToolChip(slug, name) {
+  location.href = '/?q=' + encodeURIComponent(name) + '#tools';
+}
+
+/* Terminal quickstart: one session, top to bottom.
+   ['c', step comment] | ['$', command] | ['gap'] spacing */
+const TERM = [
+  ['c', '1', 'Install DPM (macOS / Linux)'],
+  ['$', 'curl https://get.digitalasset.com/install/install.sh | sh'],
+  ['gap'],
+  ['c', '2', 'See the project templates you can start from'],
+  ['$', 'dpm new --list'],
+  ['gap'],
+  ['c', '3', 'Start a multi-party workflow from a template'],
+  ['$', 'dpm new my-workflow --template daml-patterns'],
+  ['$', 'cd my-workflow'],
+  ['gap'],
+  ['c', '4', 'Build it and run every Daml Script test'],
+  ['$', 'dpm build'],
+  ['$', 'dpm test'],
+  ['gap'],
+  ['c', '5', 'Deploy it to LocalNet, a full Canton network on your machine'],
+  ['$', 'curl -fsSL https://raw.githubusercontent.com/canton-network-devs/Canton-Builder-Tool/main/install.sh | bash'],
+  ['$', 'canton builder start'],
+  ['$', 'canton builder deploy .daml/dist/*.dar'],
+];
+const TERM_COMMANDS = TERM.filter(l => l[0] === '$').map(l => l[1]);
+function renderTerm() {
+  const body = $('term-body'); if (!body) return;
+  let gap = false, n = 0;
+  const lastCmd = TERM.map(l => l[0]).lastIndexOf('$');
+  body.innerHTML = TERM.map((l, i) => {
+    if (l[0] === 'gap') { gap = true; return ''; }
+    const cls = gap ? ' gap' : ''; gap = false;
+    const style = `style="--i:${n++}"`;
+    if (l[0] === 'c') return `<div class="ln c${cls}" ${style}># <b>${l[1]}.</b> ${escapeHTML(l[2])}</div>`;
+    const caret = i === lastCmd ? ' <span class="caret" aria-hidden="true"></span>' : '';
+    return `<div class="ln run${cls}" ${style}><span class="cmdtxt"><span class="p">$ </span>${escapeHTML(l[1])}${caret}</span><button type="button" class="ln-copy" data-copy="${escapeHTML(l[1])}" aria-label="Copy: ${escapeHTML(l[1])}">Copy</button></div>`;
+  }).join('');
+  setHTML('term-note', 'On Windows, use the <a href="https://get.digitalasset.com/install/latest-windows.html" target="_blank" rel="noopener">Windows installer</a> for step 1. DPM needs JDK 17 or later; LocalNet needs Docker with 8 GB of memory.');
+  // One reveal when the terminal first scrolls into view.
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) {
+    body.classList.add('reveal');
+    const io = new IntersectionObserver(es => { if (es.some(e => e.isIntersecting)) { body.classList.add('in'); io.disconnect(); } }, { threshold: .25 });
+    io.observe(body);
+  }
+}
+async function copyText(text, btn, label) {
+  label = label || btn.textContent;
+  try { await navigator.clipboard.writeText(text); btn.textContent = 'Copied'; }
+  catch (e) { btn.textContent = 'Select to copy'; }
+  setTimeout(() => { btn.textContent = label; }, 1600);
+}
+on('term-copy', 'click', e => {
+  copyText(TERM_COMMANDS.join('\n'), e.currentTarget, 'Copy all');
+  track('Command Copied', { command: 'terminal: all' });
+});
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-copy]'); if (!b) return;
+  copyText(b.dataset.copy, b);
+  track('Command Copied', { command: b.dataset.copy });
+});
+
+/* Use cases → AI box */
+function renderUseCases() {
+  setHTML('uc-groups', USE_CASES.map(g => `
+    <div class="h-card uc-group">
+      <h3>${escapeHTML(g.group)}</h3>
+      ${g.items.map(u => `<div class="uc">
+        <strong>${escapeHTML(u.title)}</strong>
+        <p>${escapeHTML(u.what)}</p>
+        <button type="button" data-uc="${escapeHTML(u.title)}">Ask AI how to build it</button>
+      </div>`).join('')}
+    </div>`).join(''));
+}
+on('uc-groups', 'click', e => {
+  const b = e.target.closest('[data-uc]'); if (!b) return;
+  const title = b.dataset.uc;
+  promptSource = 'use case';
+  track('Use Case Ask', { usecase: title });
+  const input = $('ai-input'); if (!input) return;
+  input.value = `I want to build ${title.charAt(0).toLowerCase() + title.slice(1)} on Canton. What should my architecture look like, and which tools should I use?`;
+  $('ai-view').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => input.focus({ preventScroll: true }), 450);
+});
+
+/* Latest tools: same data and sort as the Tooling sidebar */
+function renderLatestTools() {
+  const total2 = $('tool-total-2'); if (total2) total2.textContent = TOOLS.length;
+  const sorted = [...TOOLS].filter(t => t.last_updated).sort((a, b) => new Date(b.last_updated) - new Date(a.last_updated)).slice(0, 3);
+  if (!sorted.length) { setHTML('latest-tools', '<div class="h-empty">No recent tools.</div>'); return; }
+  setHTML('latest-tools', sorted.map(t => {
+    const dateFmt = formatDate(t.last_updated);
+    return `<article class="card">
+      <div class="card-top">
+        <div><div class="card-name">${escapeHTML(t.name)}</div><div class="card-maker">${escapeHTML(t.maker)}</div></div>
+        <span class="badge ${t.type === 'official' ? 'official' : 'partner'}">${t.type === 'official' ? 'Official' : 'Partner'}</span>
+      </div>
+      <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;">
+        <span class="cat-tag">${escapeHTML(t.category)}</span>
+        ${t.dev_fund === true ? '<span class="badge-devfund">Dev Fund</span>' : ''}
+      </div>
+      <div class="card-desc">${escapeHTML(t.desc)}</div>
+      <div class="card-links">
+        ${(t.links || []).slice(0, 2).map(l => `<a class="card-link" href="${escapeHTML(l.url)}" target="_blank" rel="noopener">${EXT}${escapeHTML(l.label)}</a>`).join('')}
+        <a class="card-link" href="/?q=${encodeURIComponent(t.name)}#tools">View in Tooling</a>
+      </div>
+      ${dateFmt ? `<div class="card-meta">Added ${dateFmt}</div>` : ''}
+    </article>`;
+  }).join(''));
+}
+
+/* Network feed */
+async function homeCIPs() {
+  try {
+    const items = await loadCIPList('announce', 1);
+    if (!items.length) throw new Error('No CIPs');
+    setHTML('home-cips', items.slice(0, 1).map(item => {
+      const title = item.title || '';
+      const m = title.match(/CIP[-\s]?(\d+)/i);
+      const num = m ? `CIP-${m[1].padStart(4, '0')}` : 'CIP';
+      const t = title.replace(/^.*?CIP[-\s]?\d+[:\s-]*/i, '').trim() || title;
+      return `<a class="feed-item big" href="${escapeHTML(item.link)}" target="_blank" rel="noopener noreferrer"><span class="k">${num}</span><span class="t">${escapeHTML(t)}</span><span class="d">Announced ${fmtDate(item.date, { month: 'short', day: 'numeric', year: 'numeric' })}</span></a>`;
+    }).join(''));
+  } catch (e) {
+    track('Load Error', { source: 'home cips', reason: e.message });
+    setHTML('home-cips', '<div class="h-empty">Could not load the latest CIP.</div>');
+  }
+}
+/* Dev Fund: the two newest files in canton-dev-fund/proposals (named YYYY-MM-Org-Title.md) */
+function proposalTitle(name, md) {
+  const h1 = (md.match(/^#{1,2}\s+(.+)$/m) || [])[1];
+  if (h1 && !/development fund proposal/i.test(h1)) return h1.replace(/\*/g, '').trim();
+  const row = (md.match(/\|\s*\**\s*(?:project(?: name| title)?|title)\s*\**\s*\|\s*([^|\n]+)\|/i) || [])[1];
+  if (row) return row.replace(/\*/g, '').trim();
+  return null;
+}
+function proposalOrg(md) {
+  const row = (md.match(/\|\s*\**\s*organi[sz]ation\s*\**\s*\|\s*([^|\n]+)\|/i) || [])[1];
+  return row ? row.replace(/\*/g, '').trim() : '';
+}
+function titleFromFile(name, org) {
+  const orgWords = org.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+  const words = name.replace(/\.md$/i, '').replace(/^\d{4}-\d{2}-/, '').split(/[-_\s]+/);
+  while (words.length > 1 && (/^(rfp|da|\d+)$/i.test(words[0]) || orgWords.includes(words[0].toLowerCase()))) words.shift();
+  const t = words.join(' ');
+  return t.charAt(0).toUpperCase() + t.slice(1);
+}
+async function homeDevFund() {
+  try {
+    const res = await fetch('https://api.github.com/repos/canton-foundation/canton-dev-fund/contents/proposals', { headers: { 'Accept': 'application/vnd.github+json' } });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const files = (await res.json()).filter(f => /^\d{4}-\d{2}-.+\.md$/i.test(f.name)).sort((a, b) => b.name.localeCompare(a.name)).slice(0, 2);
+    if (!files.length) throw new Error('No proposals');
+    const items = await Promise.all(files.map(async f => {
+      let md = '';
+      try { const r = await fetch(f.download_url); if (r.ok) md = await r.text(); } catch (e) {}
+      const org = proposalOrg(md);
+      const [y, mo] = f.name.split('-');
+      return { name: proposalTitle(f.name, md) || titleFromFile(f.name, org), org, url: f.html_url, month: `${y}-${mo}-15T12:00:00` };
+    }));
+    setHTML('home-devfund', items.map(p => `<a class="feed-item" href="${escapeHTML(p.url)}" target="_blank" rel="noopener noreferrer"><span class="k">${escapeHTML(fmtDate(p.month, { month: 'short', year: 'numeric' }))}</span><span class="t">${escapeHTML(p.name)}</span>${p.org ? `<span class="o">${escapeHTML(p.org)}</span>` : ''}</a>`).join(''));
+  } catch (e) {
+    track('Load Error', { source: 'home dev fund', reason: e.message });
+    setHTML('home-devfund', '<div class="h-empty">Could not load proposals.</div>');
+  }
+}
+
+/* Videos: one big player plus a list; the list swaps what plays */
+let VIDEOS = [];
+function setPlayer(i, autoplay) {
+  const v = VIDEOS[i]; if (!v) return;
+  const frame = document.querySelector('#videos .player-frame');
+  const id = encodeURIComponent(v.id);
+  frame.innerHTML = autoplay
+    ? `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${escapeHTML(v.title)}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen></iframe>`
+    : `<img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" onerror="this.onerror=null;this.src='https://i.ytimg.com/vi/${id}/hqdefault.jpg'">
+       <button type="button" aria-label="Play ${escapeHTML(v.title)}" data-play="${i}"><span><svg viewBox="0 0 24 24"><path d="M7 4.5v15l12-7.5z"/></svg></span></button>`;
+  $('player-title').textContent = v.title;
+  $('player-date').textContent = v.date ? fmtDate(v.date, { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+  document.querySelectorAll('.v-item').forEach(el => el.classList.toggle('playing', +el.dataset.v === i));
+}
+async function homeVideos() {
+  try {
+    const res = await fetch('/api/youtube?limit=4');
+    const data = await res.json();
+    if (!res.ok || !data.items || !data.items.length) throw new Error(data.error || 'No items');
+    VIDEOS = data.items;
+    setHTML('v-list', VIDEOS.map((v, i) => `<button type="button" class="h-card lift v-item" data-v="${i}">
+      <img src="https://i.ytimg.com/vi/${encodeURIComponent(v.id)}/mqdefault.jpg" alt="">
+      <span><strong>${escapeHTML(v.title)}</strong><small>${v.date ? fmtDate(v.date, { month: 'short', day: 'numeric', year: 'numeric' }) : ''}</small></span>
+    </button>`).join(''));
+    setPlayer(0, false);
+  } catch (e) {
+    track('Load Error', { source: 'home youtube', reason: e.message });
+    $('player-title').textContent = 'Could not load videos.';
+  }
+}
+on('videos', 'click', e => {
+  const play = e.target.closest('[data-play]');
+  const item = e.target.closest('[data-v]');
+  const i = play ? +play.dataset.play : item ? +item.dataset.v : -1;
+  if (i < 0) return;
+  setPlayer(i, true);
+  track('Video Play', { title: VIDEOS[i]?.title || '' });
+  if (item && window.innerWidth < 1000) document.querySelector('#videos .player').scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
+
+/* Events (Dev-events feed) and moments (home.json) */
+function parseLooseJSON(text) {
+  try { return JSON.parse(text); }
+  catch (e) { return JSON.parse(text.replace(/,\s*([\]}])/g, '$1')); } // tolerate trailing commas
+}
+async function homeEvents() {
+  let events = [];
+  try {
+    const res = await fetch(EVENTS_URL + '?nocache=' + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    events = (parseLooseJSON(await res.text()).events || []).filter(ev => ev && ev.title && ev.start);
+  } catch (e) { track('Load Error', { source: 'events', reason: e.message }); }
+  const now = Date.now();
+  const upcoming = events.filter(ev => new Date(ev.end || ev.start) >= now).sort((a, b) => new Date(a.start) - new Date(b.start));
+  const past = events.filter(ev => new Date(ev.end || ev.start) < now).sort((a, b) => new Date(b.start) - new Date(a.start));
+  const show = [...upcoming, ...past].slice(0, 3);
+  if (!show.length) return false;
+  setHTML('ev-list', show.map(ev => {
+    const isUp = new Date(ev.end || ev.start) >= now;
+    const date = new Date(ev.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: ev.timezone || undefined });
+    const type = ev.type ? ev.type.charAt(0).toUpperCase() + ev.type.slice(1) : 'Event';
+    return `<a class="h-card ev" href="${escapeHTML(ev.link || '#')}" target="_blank" rel="noopener">
+      <div class="ev-top"><span class="route-from">${escapeHTML(ev.organizer || 'Canton')}</span><span class="st${isUp ? ' up' : ''}">${isUp ? 'Upcoming' : 'Past event'}</span></div>
+      <h3>${escapeHTML(ev.title)}</h3>
+      <dl><div><dt>Date</dt><dd>${date}</dd></div><div><dt>Location</dt><dd>${escapeHTML(ev.location || (ev.format === 'virtual' ? 'Online' : ''))}</dd></div><div><dt>Type</dt><dd>${escapeHTML(type)}</dd></div></dl>
+      <span class="route-go">${escapeHTML(isUp ? (ev.cta || 'Register') : 'View event')} ${ARROW}</span>
+    </a>`;
+  }).join(''));
+  return true;
+}
+let MOMENTS = [], momentAt = 0;
+function renderMoment() {
+  const m = MOMENTS[momentAt]; if (!m) return;
+  const el = $('moment');
+  el.innerHTML = `<img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.alt || m.title || '')}">
+    ${MOMENTS.length > 1 ? `<div class="moment-nav"><button type="button" data-mv="-1" aria-label="Previous photo">‹</button><button type="button" data-mv="1" aria-label="Next photo">›</button></div>` : ''}
+    <div class="moment-card"><h3>${escapeHTML(m.title || '')}</h3>${m.caption ? `<p>${escapeHTML(m.caption)}</p>` : ''}${m.link ? `<a class="route-go" style="margin-top:10px" href="${escapeHTML(m.link)}" target="_blank" rel="noopener">See more ${ARROW}</a>` : ''}</div>`;
+}
+on('moment', 'click', e => {
+  const b = e.target.closest('[data-mv]'); if (!b) return;
+  momentAt = (momentAt + +b.dataset.mv + MOMENTS.length) % MOMENTS.length;
+  renderMoment();
+});
+
+/* Editable content on GitHub: home.json and blog posts */
+async function homeReads() {
+  try {
+    const posts = (await loadPosts()).slice(0, 3);
+    if (!posts.length) throw new Error('no posts');
+    setHTML('home-reads', posts.map(p => `<a class="feed-item" href="${escapeHTML(postHref(p))}"${p.link ? ' target="_blank" rel="noopener"' : ''}><span class="k">${escapeHTML(p.kind || 'Blog')}</span><span class="t">${escapeHTML(p.title)}</span>${p.date ? `<span class="d">${fmtDate(/^\d{4}-\d{2}-\d{2}$/.test(p.date) ? p.date + 'T12:00:00' : p.date, { month: 'short', day: 'numeric', year: 'numeric' })}</span>` : ''}</a>`).join(''));
+    $('reads-col').hidden = false;
+    $('feed-grid').classList.remove('two');
+  } catch (e) {
+    if (e.message !== 'no posts') track('Load Error', { source: 'blog', reason: e.message });
+    $('feed-grid').classList.add('two');
+  }
+  buildSectionPill();
+}
+async function homeContent() {
+  let data = {};
+  try { data = await loadHomeData(); }
+  catch (e) { track('Load Error', { source: 'home.json', reason: e.message }); }
+  const featured = (Array.isArray(data.featured) ? data.featured : []).filter(f => f && f.name && f.link);
+  if (featured.length) {
+    setHTML('featured-list', featured.map(f => `<a class="h-card feat" href="${escapeHTML(f.link)}" target="_blank" rel="noopener">
+      <span class="kind">${escapeHTML(f.kind || 'App')}</span><h3>${escapeHTML(f.name)}</h3>${f.maker ? `<span class="by">by ${escapeHTML(f.maker)}</span>` : ''}<p>${escapeHTML(f.desc || '')}</p>
+      <span class="route-go">Visit ${ARROW}</span></a>`).join(''));
+    $('featured').hidden = false;
+  }
+  const graphics = (Array.isArray(data.infographics) ? data.infographics : []).filter(g => g && g.image);
+  if (graphics.length) {
+    setHTML('graphics-list', graphics.map(g => `<a class="h-card graphic" href="${escapeHTML(contentURL(g.link || g.image))}" target="_blank" rel="noopener"><img src="${escapeHTML(contentURL(g.image))}" alt="${escapeHTML(g.alt || g.title || '')}" loading="lazy"><span>${escapeHTML(g.title || '')}</span></a>`).join(''));
+    $('graphics').hidden = false;
+  }
+  MOMENTS = (Array.isArray(data.moments) ? data.moments : []).filter(m => m && m.image).map(m => ({ ...m, image: contentURL(m.image) }));
+  const hasEvents = await homeEvents();
+  if (MOMENTS.length) { $('moment').hidden = false; renderMoment(); }
+  else $('events-grid').classList.add('solo');
+  if (hasEvents || MOMENTS.length) {
+    $('events').hidden = false;
+    if (!hasEvents) $('ev-list').remove();
+  }
+  buildSectionPill();
+}
+
+/* Floating section pill */
+function buildSectionPill() {
+  const secs = [...document.querySelectorAll('[data-sec]')].filter(s => !s.hidden);
+  setHTML('sec-menu', secs.map(s => `<a href="#${s.id}" role="menuitem" data-target="${s.id}">${escapeHTML(s.dataset.sec)}</a>`).join(''));
+  const pill = $('sec-pill'), btn = $('sec-pill-btn'), label = $('sec-pill-label');
+  if (!pill || !('IntersectionObserver' in window)) return;
+  if (pill._io) pill._io.disconnect();
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      if (!en.isIntersecting) return;
+      label.textContent = en.target.dataset.sec;
+      document.querySelectorAll('#sec-menu a').forEach(a => a.setAttribute('aria-current', a.dataset.target === en.target.id));
+      pill.classList.toggle('show', en.target.id !== 'ai-view');
+    });
+  }, { rootMargin: '-45% 0px -50% 0px' });
+  secs.forEach(s => io.observe(s));
+  pill._io = io;
+}
+on('sec-pill-btn', 'click', () => {
+  const pill = $('sec-pill'); const open = !pill.classList.contains('open');
+  pill.classList.toggle('open', open);
+  $('sec-pill-btn').setAttribute('aria-expanded', open);
+});
+on('sec-menu', 'click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  $('sec-pill').classList.remove('open');
+  $('sec-pill-btn').setAttribute('aria-expanded', 'false');
+  track('Home Click', { section: 'section pill', label: a.textContent });
+});
+document.addEventListener('click', e => {
+  if (!e.target.closest('#sec-pill')) { $('sec-pill')?.classList.remove('open'); $('sec-pill-btn')?.setAttribute('aria-expanded', 'false'); }
+  const a = e.target.closest('a'); if (!a) return;
+  if (a.closest('.view-switch')) return track('View Switch', { to: a.textContent.trim(), from: 'home' });
+  if (a.classList.contains('header-btn')) return track('Header Click', { button: a.textContent.trim() });
+  const sec = a.closest('[data-sec]');
+  if (sec) track('Home Click', { section: sec.dataset.sec, label: (a.querySelector('h3, .t, .card-name')?.textContent || a.textContent).trim().slice(0, 80) });
+});
+
+/* Tools load: the AI box needs the catalogue, the Home view needs the newest three */
+async function loadToolsHome() {
+  try {
+    const res = await fetch(TOOLS_URL + "?nocache=" + Date.now());
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const data = await res.json();
+    if (!Array.isArray(data) || !data.length) throw new Error("tools.json is empty.");
+    TOOLS = data;
+    const total = $('tool-total'); if (total) total.textContent = TOOLS.length;
+    renderLatestTools();
+  } catch (err) {
+    console.error("[devhub] tools.json failed:", err);
+    track('Load Error', { source: 'tools.json', reason: err.message });
+    setHTML('latest-tools', `<div class="h-empty">Could not load the tool list (${escapeHTML(err.message)}). Refresh to try again.</div>`);
+  }
+}
+function initHome() {
+  renderTerm();
+  renderUseCases();
+  buildSectionPill();
+  [loadToolsHome, homeCIPs, homeDevFund, homeReads, homeVideos, homeContent].forEach(fn => {
+    try { fn(); } catch (e) { console.error(`[devhub] ${fn.name} failed:`, e); }
+  });
+}
+document.readyState === "loading" ? document.addEventListener("DOMContentLoaded", initHome) : initHome();
+</script>
+<script src="starfield.js" defer></script>
+<script defer src="/_vercel/insights/script.js"></script>
+</body>
+</html>
