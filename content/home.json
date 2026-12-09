@@ -1,5 +1,4 @@
 {
-{
   "featured": [
     {
       "kind": "App",
@@ -8,6 +7,6 @@
       "desc": "The open-source facilitator for the x402 payment protocol on Canton Network",
       "link": "https://github.com/FTP-Tech-LLC/x402-canton-facilitator"
     }
-  ]
-}
+  ],
+  "infographics": []
 }
