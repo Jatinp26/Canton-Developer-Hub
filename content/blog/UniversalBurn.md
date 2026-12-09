@@ -10,8 +10,6 @@ cover: /content/images/infographics/cip129.png
 ## Universal Burn & Dedicated Synchronizers 
 ### What CIP-0129 means for Builders
 
-![CIP-129 explained](../images/infographics/CIP129.png)
-
 Last week the Super Validators approved CIP-0129, Universal Burn. I've spent some time reading & giving thoughts when first presented with the initial vision of this CIP by Shaul & Yiannis, But, What does this actually change for someone building on Canton?
 
 **TL;DR**
