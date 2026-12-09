@@ -700,16 +700,14 @@ function track(name, data) {
   } catch (e) {}
 }
 /* ───────── Hub content, kept in this branch (page) under /content ─────────
-   content/home.json        highlighted apps, event photos, infographics
+   content/home.json        highlighted apps, infographics
    content/blog/*.md        blog posts and reports (front matter + Markdown)
    content/images/...       images those files point to
    How to edit: content/HOME-CONTENT.md */
 const CONTENT_REPO = "canton-network-devs/Canton-Developer-Hub";
 const CONTENT_BASE = "/content/";
-// The site can't list a folder by itself, so the post list comes from GitHub (page branch).
-const BLOG_LIST_API = `https://api.github.com/repos/${CONTENT_REPO}/contents/content/blog?ref=page`;
 
-// Relative paths in content files ("images/x.png") resolve against /content/.
+// Paths in content files resolve against /content/ ("images/x.png", "../images/x.png" or "/content/images/x.png").
 function contentURL(p) {
   if (!p) return '';
   if (/^(https?:)?\/\//.test(p) || p.startsWith('/')) return p;
@@ -719,7 +717,7 @@ function parseFrontMatter(text) {
   const m = text.match(/^﻿?---\s*\n([\s\S]*?)\n---\s*\n?/);
   const meta = {};
   if (!m) return { meta, body: text };
-  m[1].split('\n').forEach(line => {
+  m[1].split(/\r?\n/).forEach(line => {
     const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
     if (kv) meta[kv[1].toLowerCase()] = kv[2].trim().replace(/^["']|["']$/g, '');
   });
@@ -730,22 +728,17 @@ async function loadHomeData() {
   if (!res.ok) throw new Error(`home.json HTTP ${res.status}`);
   return res.json();
 }
-// Every .md in content/blog except files starting with "_" (templates, drafts).
+// Post list (front matter only), newest first, from api/posts.js reading content/blog.
 async function loadPosts() {
-  const res = await fetch(BLOG_LIST_API, { headers: { 'Accept': 'application/vnd.github+json' } });
-  if (res.status === 404) return [];
-  if (!res.ok) throw new Error(`blog list HTTP ${res.status}`);
-  const files = (await res.json()).filter(f => f.type === 'file' && /\.md$/i.test(f.name) && !f.name.startsWith('_'));
-  const posts = await Promise.all(files.map(async f => {
-    try {
-      const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(f.name));
-      if (!r.ok) return null;
-      const { meta, body } = parseFrontMatter(await r.text());
-      if (!meta.title || meta.draft === 'true') return null;
-      return { slug: f.name.replace(/\.md$/i, ''), ...meta, body };
-    } catch (e) { return null; }
-  }));
-  return posts.filter(Boolean).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const res = await fetch('/api/posts');
+  if (!res.ok) throw new Error(`posts HTTP ${res.status}`);
+  return (await res.json()).posts || [];
+}
+async function loadPost(slug) {
+  const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(slug) + '.md');
+  if (!r.ok) return null;
+  const { meta, body } = parseFrontMatter(await r.text());
+  return meta.title ? { slug, ...meta, body } : null;
 }
 function postHref(p) { return p.link ? p.link : '/blog?post=' + encodeURIComponent(p.slug); }
 function fmtDay(d) {
@@ -765,10 +758,9 @@ function renderMarkdown(md) {
 }
 async function initBlog() {
   const slug = new URLSearchParams(location.search).get('post');
-  let posts = [];
-  let failed = false;
-  try { posts = await loadPosts(); } catch (e) { failed = true; track('Load Error', { source: 'blog', reason: e.message }); }
   if (!slug) {
+    let posts = [], failed = false;
+    try { posts = await loadPosts(); } catch (e) { failed = true; track('Load Error', { source: 'blog', reason: e.message }); }
     $('blog-list').hidden = false;
     if (failed) return setHTML('post-list', '<div class="h-empty">Could not load posts right now. Refresh to try again.</div>');
     if (!posts.length) return setHTML('post-list', '<div class="h-empty">No posts yet.</div>');
@@ -778,14 +770,8 @@ async function initBlog() {
     return;
   }
   $('blog-post').hidden = false;
-  let post = posts.find(p => p.slug === slug);
-  if (!post) {
-    // The list call can be rate limited; fall back to fetching the file directly.
-    try {
-      const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(slug) + '.md');
-      if (r.ok) { const { meta, body } = parseFrontMatter(await r.text()); post = { slug, ...meta, body }; }
-    } catch (e) {}
-  }
+  let post = null;
+  try { post = await loadPost(slug); } catch (e) {}
   if (!post || !post.title) {
     $('post-title').textContent = 'Post not found';
     setHTML('post-body', '<p>This post may have moved. <a href="/blog">See all posts</a>.</p>');

@@ -19,4 +19,4 @@ A paragraph with a [link](https://docs.canton.network) and some `inline code`.
 dpm build
 ```
 
-![Alt text for the image](../images/blog/your-image.png)
+![Alt text for the image](/content/images/blog/your-image.png)

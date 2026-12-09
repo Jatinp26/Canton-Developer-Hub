@@ -3,7 +3,7 @@
 <head>
 <meta name="giscus:backlink" content="https://dev-hub.canton.foundation">
 <meta charset="UTF-8" />
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; connect-src 'self' https://api.groq.com https://api.rss2json.com https://raw.githubusercontent.com https://api.github.com https://lists.sync.global https://giscus.app; img-src 'self' https://i.ytimg.com data:; frame-src https://giscus.app https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; https://cdn.vercel-insights.com; https://vitals.vercel-insights.com; font-src https://fonts.gstatic.com;">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://giscus.app; connect-src 'self' https://api.groq.com https://api.rss2json.com https://raw.githubusercontent.com https://api.github.com https://lists.sync.global https://giscus.app; img-src 'self' https://i.ytimg.com https://images.lumacdn.com https://*.lumacdn.com https://og.luma.com https://*.luma.com https://*.lu.ma data:; frame-src https://giscus.app https://www.youtube-nocookie.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; https://cdn.vercel-insights.com; https://vitals.vercel-insights.com; font-src https://fonts.gstatic.com;">
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Home · Canton Developer Hub</title>
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -710,16 +710,40 @@ a.h-card:hover::before, .h-card.lift:hover::before { opacity: 1; }
 .ai-tool .links a { color: var(--yellow); }
 .ai-tool .links a:hover { color: var(--white); }
 
-/* Use cases */
-.uc-groups { columns: 2; column-gap: 12px; }
-.uc-group { padding: 8px 24px 12px; break-inside: avoid; margin-bottom: 12px; }
-.uc-group h3 { font-family: var(--mono); font-size: 12px; font-weight: 500; color: var(--lilac); padding: 16px 0 6px; }
-.uc { display: grid; grid-template-columns: 1fr auto; gap: 4px 16px; align-items: start; padding: 14px 0; border-top: 1px solid var(--line); }
-.uc:first-of-type { border-top: 0; }
-.uc strong { font-size: 15px; font-weight: 500; color: var(--text); line-height: 1.4; }
-.uc p { grid-column: 1; font-size: 13.5px; line-height: 1.55; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
-.uc button { grid-row: 1 / span 2; grid-column: 2; align-self: center; font-size: 12px; font-weight: 500; color: var(--yellow); background: rgba(243,255,151,.06); border: 1px solid rgba(243,255,151,.28); border-radius: 999px; padding: 6px 12px; white-space: nowrap; transition: background .15s, color .15s; }
-.uc button:hover { background: var(--yellow); color: #0B0A0F; }
+/* Use cases: four cards with a small illustrated well */
+.ucards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.ucard { padding: 22px; display: flex; flex-direction: column; gap: 14px; }
+.uc-top { display: flex; align-items: center; gap: 10px; }
+.uc-ico { width: 34px; height: 34px; flex: none; border-radius: 10px; display: grid; place-items: center; color: var(--lilac); background: rgba(213,165,227,.1); border: 1px solid var(--line); }
+.uc-ico svg { width: 18px; height: 18px; }
+.uc-cat { font-family: var(--mono); font-size: 11.5px; color: var(--dim); line-height: 1.35; }
+.ucard h3 { font-size: 18px; font-weight: 500; letter-spacing: -.015em; line-height: 1.3; color: var(--text); min-height: 2.6em; }
+.uc-well { height: 176px; border-radius: 12px; border: 1px solid var(--line); display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 14px; padding: 14px;
+  background: radial-gradient(120% 90% at 50% 0%, rgba(135,92,255,.2), transparent 65%), rgba(7,6,11,.6); font-family: var(--mono); font-size: 12px; color: var(--body); overflow: hidden; }
+.w-col { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.w-pill { border-radius: 999px; padding: 7px 12px; font-size: 12px; white-space: nowrap; }
+.w-pill.y { color: var(--yellow); background: rgba(243,255,151,.08); border: 1px solid rgba(243,255,151,.35); }
+.w-pill.l { color: var(--lilac); background: rgba(213,165,227,.08); border: 1px solid rgba(213,165,227,.35); }
+.w-rows { display: flex; flex-direction: column; gap: 8px; }
+.w-row { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-width: 168px; white-space: nowrap; border: 1px solid var(--line-2); background: rgba(255,255,252,.03); border-radius: 8px; padding: 6px 10px; }
+.uc-well i { font-style: normal; }
+.uc-well .ok { color: #5BE49B; }
+.uc-well .sw { color: var(--yellow); }
+.w-flow { display: flex; align-items: center; gap: 5px; }
+.w-chip { border: 1px solid var(--line-2); border-radius: 999px; padding: 6px 9px; background: rgba(255,255,252,.04); white-space: nowrap; }
+.w-dash { width: 12px; border-top: 1px dashed var(--dim); }
+.w-amt { color: var(--lilac); border: 1px solid rgba(135,92,255,.6); background: rgba(135,92,255,.14); border-radius: 7px; padding: 5px 8px; }
+.w-cap { font-size: 11.5px; color: var(--lilac); }
+.w-stack { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 230px; }
+.w-line { border: 1px solid var(--line-2); border-radius: 8px; padding: 7px 10px; background: rgba(255,255,252,.03); white-space: pre; }
+.w-line.hi { background: rgba(135,92,255,.16); border-color: rgba(135,92,255,.5); }
+.w-line b { font-weight: 400; color: var(--lilac); }
+.w-line b.g { color: #5BE49B; }
+.ucard p { font-size: 14px; line-height: 1.6; color: var(--muted); }
+.uc-go { margin-top: auto; align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; padding: 4px 0; font-size: 14px; font-weight: 500; color: var(--yellow); }
+.uc-go svg { width: 14px; height: 14px; transition: transform .2s; }
+.uc-go:hover { color: var(--white); }
+.uc-go:hover svg { transform: translateX(3px); }
 
 /* Ecosystem feed */
 .feed-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
@@ -769,27 +793,23 @@ a.feed-item:hover .t { color: var(--white); }
 .v-item.playing { border-color: var(--yellow); }
 .v-item:hover strong { color: var(--white); }
 
-/* Events + moments */
-.events { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; align-items: stretch; }
-.ev-list { display: flex; flex-direction: column; gap: 12px; }
-.ev { padding: 22px 24px; display: flex; flex-direction: column; gap: 12px; }
+/* Latest event */
+.evc { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; }
+.evc.noimg { grid-template-columns: minmax(0, 1fr); }
+.ev-img { position: relative; background: var(--bg-2); min-height: 320px; border-right: 1px solid var(--line); }
+.ev-img img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.ev-body { padding: 30px 32px; display: flex; flex-direction: column; gap: 14px; }
 .ev-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
-.ev-top .st { font-family: var(--mono); font-size: 11px; border-radius: 999px; padding: 3px 9px; border: 1px solid var(--line-2); color: var(--dim); }
+.ev-top .st { font-family: var(--mono); font-size: 11px; border-radius: 999px; padding: 3px 10px; border: 1px solid var(--line-2); color: var(--dim); }
 .ev-top .st.up { color: #0B0A0F; background: var(--yellow); border-color: var(--yellow); }
-.ev h3 { font-size: 20px; font-weight: 500; letter-spacing: -.015em; color: var(--text); }
-.ev dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; border-top: 1px solid var(--line); padding-top: 12px; }
-.ev dt { font-family: var(--mono); font-size: 11px; color: var(--dim); }
-.ev dd { margin-top: 3px; font-size: 13px; color: var(--body); line-height: 1.4; }
-.moment { position: relative; overflow: hidden; min-height: 420px; border-radius: 16px; border: 1px solid var(--line); background: var(--bg-2); }
-.moment img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: opacity .4s; }
-.moment::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 40%, rgba(7,6,11,.65)); pointer-events: none; }
-.moment-card { position: absolute; left: 16px; bottom: 16px; right: 16px; max-width: 360px; z-index: 1; padding: 18px 20px; border-radius: 14px; background: rgba(13,11,20,.88); border: 1px solid var(--line-2); -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px); }
-.moment-card h3 { font-size: 17px; font-weight: 500; color: var(--text); }
-.moment-card p { margin-top: 6px; font-size: 13.5px; line-height: 1.55; color: var(--muted); }
-.moment-nav { position: absolute; top: 16px; right: 16px; z-index: 1; display: flex; gap: 6px; }
-.moment-nav button { width: 34px; height: 34px; border-radius: 50%; border: 1px solid var(--line-2); background: rgba(13,11,20,.8); color: var(--text); font-size: 15px; display: grid; place-items: center; }
-.moment-nav button:hover { border-color: var(--yellow); color: var(--yellow); }
-.events.solo { grid-template-columns: minmax(0, 1fr); }
+.evc h3 { font-size: clamp(24px, 2.6vw, 30px); font-weight: 500; letter-spacing: -.025em; line-height: 1.15; color: var(--text); }
+.ev-desc { font-size: 15px; line-height: 1.65; color: var(--muted); display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.evc dl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; border-top: 1px solid var(--line); padding-top: 14px; }
+.evc dt { font-family: var(--mono); font-size: 11px; color: var(--dim); }
+.evc dd { margin-top: 3px; font-size: 13.5px; color: var(--body); line-height: 1.45; }
+.ev-hosts { font-size: 13px; color: var(--dim); }
+.ev-hosts b { color: var(--body); font-weight: 500; }
+.evc .route-go { margin-top: auto; }
 
 /* Closing band + footer */
 .closing { margin-top: 6rem; padding: 3rem; border-radius: 20px; display: grid; grid-template-columns: 1fr auto; gap: 2rem; align-items: center;
@@ -825,19 +845,21 @@ a.feed-item:hover .t { color: var(--white); }
   .term-grid { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
   .routes, .latest, .ai-tools, .feed-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .route.lead { grid-row: auto; grid-column: 1 / -1; }
-  .videos, .events { grid-template-columns: minmax(0, 1fr); }
-  .uc-groups { columns: 1; }
+  .videos { grid-template-columns: minmax(0, 1fr); }
+  .ucards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .evc { grid-template-columns: minmax(0, 1fr); }
+  .ev-img { min-height: 0; aspect-ratio: 16 / 9; border-right: 0; border-bottom: 1px solid var(--line); }
 }
 @media (max-width: 640px) {
   .home-main { padding: 0 1rem; }
   .h-sec { padding-top: 4rem; }
   .routes, .latest, .ai-tools, .feed-grid, .feed-grid.two { grid-template-columns: minmax(0, 1fr); }
-  .uc { grid-template-columns: 1fr; }
-  .uc button { grid-row: auto; grid-column: 1; justify-self: start; margin-top: 6px; }
-  .ev dl { grid-template-columns: 1fr 1fr; }
+  .ucards { grid-template-columns: minmax(0, 1fr); }
+  .ucard h3 { min-height: 0; }
+  .evc dl { grid-template-columns: 1fr 1fr; }
+  .ev-body { padding: 22px; }
   .v-item { grid-template-columns: 112px 1fr; }
   .closing { grid-template-columns: 1fr; padding: 2rem 1.5rem; }
-  .moment { min-height: 360px; }
   .term-body { font-size: 12px; padding: 16px 6px 20px 14px; }
   .term-title { display: none; }
 }
@@ -1017,10 +1039,59 @@ a.feed-item:hover .t { color: var(--white); }
     <!-- Use cases -->
     <section class="h-sec" id="ideas" data-sec="What to build">
       <div class="h-head">
-        <div><h2>Know how to build, wondering what to build?</h2><p>Use cases the Canton ecosystem is asking for, grounded in what's already live on the network. Ask the AI how you'd build any of them.</p></div>
-        <a class="h-more" href="https://github.com/canton-network-devs/awesome-canton#use-case-ideas-to-build" target="_blank" rel="noopener">Full list in Awesome Canton <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
+        <div><h2>Know how to build, wondering what to build?</h2><p>Use cases the Canton ecosystem is asking for. Pick one and ask the AI how you'd build it on Canton.</p></div>
+        <a class="h-more" href="https://github.com/canton-network-devs/awesome-canton#use-case-ideas-to-build" target="_blank" rel="noopener">See every use case in Awesome Canton <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
       </div>
-      <div class="uc-groups" id="uc-groups"></div>
+      <div class="ucards" id="uc-cards">
+        <article class="h-card ucard">
+          <div class="uc-top"><span class="uc-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5l7 3.5-7 3.5-7-3.5 7-3.5z"/><path d="M3 10l7 3.5 7-3.5M3 13.5L10 17l7-3.5"/></svg></span><span class="uc-cat">Institutional capital markets</span></div>
+          <h3>Collateral management, mobility and financing</h3>
+          <div class="uc-well" aria-hidden="true">
+            <div class="w-col">
+              <span class="w-pill y">Tokenized T-Bill</span>
+              <div class="w-rows"><span class="w-row">→ Pledge to lender <i class="ok">✓</i></span><span class="w-row">→ Swap for MMF <i class="sw">↺</i></span></div>
+            </div>
+          </div>
+          <p>Build collateral eligibility, optimization, margin-call and automated substitution workflows across tokenized Treasuries, bonds, MMFs and deposits.</p>
+          <button type="button" class="uc-go" data-uc="Collateral management, mobility and financing">Ask AI how to build it <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        </article>
+        <article class="h-card ucard">
+          <div class="uc-top"><span class="uc-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="2.5" y="5" width="15" height="10.5" rx="2"/><path d="M2.5 8.5h15M6 12.5h3"/></svg></span><span class="uc-cat">Payments and treasury</span></div>
+          <h3>Corporate treasury and private B2B payments</h3>
+          <div class="uc-well" aria-hidden="true">
+            <div class="w-flow"><span class="w-chip">Payer</span><span class="w-dash"></span><span class="w-amt">$250k</span><span class="w-dash"></span><span class="w-chip">Payee</span></div>
+            <span class="w-cap">only these two can see it</span>
+          </div>
+          <p>Use cases include payroll, B2B payments &amp; Remittances, invoice-to-settlement, and idle-cash sweeps into tokenized MMFs.</p>
+          <button type="button" class="uc-go" data-uc="Corporate treasury and private B2B payments">Ask AI how to build it <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        </article>
+        <article class="h-card ucard">
+          <div class="uc-top"><span class="uc-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6.5h11M11 3.5l3 3-3 3M17 13.5H6M9 10.5l-3 3 3 3"/></svg></span><span class="uc-cat">Onchain markets and DeFi</span></div>
+          <h3>Liquidity routing and aggregation</h3>
+          <div class="uc-well" aria-hidden="true">
+            <div class="w-stack">
+              <span class="w-line hi"><b>swap</b> 1,000 CC → USDCx</span>
+              <span class="w-line"><b>DEX A</b> 60%   <b>DEX B</b> 40%</span>
+              <span class="w-line"><b class="g">best route</b> <i class="ok">✓</i></span>
+            </div>
+          </div>
+          <p>Build a swap and route aggregator across Canton DEXs.</p>
+          <button type="button" class="uc-go" data-uc="Liquidity routing and aggregation">Ask AI how to build it <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        </article>
+        <article class="h-card ucard">
+          <div class="uc-top"><span class="uc-ico" aria-hidden="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M10 2.5l6 2.5v4.5c0 3.8-2.6 6.6-6 8-3.4-1.4-6-4.2-6-8V5l6-2.5z"/><path d="M7 10l2 2 4-4"/></svg></span><span class="uc-cat">Compliance, data and infrastructure</span></div>
+          <h3>Reusable credentials, KYC and Travel Rule services</h3>
+          <div class="uc-well" aria-hidden="true">
+            <div class="w-col">
+              <span class="w-pill l">KYC credential</span>
+              <div class="w-rows"><span class="w-row">→ App A <i class="ok">✓</i></span><span class="w-row">→ App B <i class="ok">✓</i></span></div>
+            </div>
+            <span class="w-cap">verify once, reuse everywhere</span>
+          </div>
+          <p>This means a credential layer other apps can query instead of re-KYCing everyone.</p>
+          <button type="button" class="uc-go" data-uc="Reusable credentials, KYC and Travel Rule services">Ask AI how to build it <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg></button>
+        </article>
+      </div>
     </section>
 
     <!-- Ecosystem feed -->
@@ -1076,15 +1147,12 @@ a.feed-item:hover .t { color: var(--white); }
       <div class="graphics" id="graphics-list"></div>
     </section>
 
-    <!-- Events + moments -->
+    <!-- Latest event (Dev-events feed + Luma) -->
     <section class="h-sec" id="events" data-sec="Events" hidden>
       <div class="h-head">
         <div><h2>Meet the builders</h2><p>Where the Canton developer community gets together.</p></div>
       </div>
-      <div class="events" id="events-grid">
-        <div class="ev-list" id="ev-list"></div>
-        <div class="moment" id="moment" hidden></div>
-      </div>
+      <a class="h-card lift evc" id="ev-card" target="_blank" rel="noopener"></a>
     </section>
 
     <section class="closing">
@@ -1511,16 +1579,14 @@ on('ai-input', 'keydown', e => {
   if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); runAISuggestion(); }
 });
 /* ───────── Hub content, kept in this branch (page) under /content ─────────
-   content/home.json        highlighted apps, event photos, infographics
+   content/home.json        highlighted apps, infographics
    content/blog/*.md        blog posts and reports (front matter + Markdown)
    content/images/...       images those files point to
    How to edit: content/HOME-CONTENT.md */
 const CONTENT_REPO = "canton-network-devs/Canton-Developer-Hub";
 const CONTENT_BASE = "/content/";
-// The site can't list a folder by itself, so the post list comes from GitHub (page branch).
-const BLOG_LIST_API = `https://api.github.com/repos/${CONTENT_REPO}/contents/content/blog?ref=page`;
 
-// Relative paths in content files ("images/x.png") resolve against /content/.
+// Paths in content files resolve against /content/ ("images/x.png", "../images/x.png" or "/content/images/x.png").
 function contentURL(p) {
   if (!p) return '';
   if (/^(https?:)?\/\//.test(p) || p.startsWith('/')) return p;
@@ -1530,7 +1596,7 @@ function parseFrontMatter(text) {
   const m = text.match(/^﻿?---\s*\n([\s\S]*?)\n---\s*\n?/);
   const meta = {};
   if (!m) return { meta, body: text };
-  m[1].split('\n').forEach(line => {
+  m[1].split(/\r?\n/).forEach(line => {
     const kv = line.match(/^([A-Za-z_][\w-]*)\s*:\s*(.*)$/);
     if (kv) meta[kv[1].toLowerCase()] = kv[2].trim().replace(/^["']|["']$/g, '');
   });
@@ -1541,93 +1607,21 @@ async function loadHomeData() {
   if (!res.ok) throw new Error(`home.json HTTP ${res.status}`);
   return res.json();
 }
-// Every .md in content/blog except files starting with "_" (templates, drafts).
+// Post list (front matter only), newest first, from api/posts.js reading content/blog.
 async function loadPosts() {
-  const res = await fetch(BLOG_LIST_API, { headers: { 'Accept': 'application/vnd.github+json' } });
-  if (res.status === 404) return [];
-  if (!res.ok) throw new Error(`blog list HTTP ${res.status}`);
-  const files = (await res.json()).filter(f => f.type === 'file' && /\.md$/i.test(f.name) && !f.name.startsWith('_'));
-  const posts = await Promise.all(files.map(async f => {
-    try {
-      const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(f.name));
-      if (!r.ok) return null;
-      const { meta, body } = parseFrontMatter(await r.text());
-      if (!meta.title || meta.draft === 'true') return null;
-      return { slug: f.name.replace(/\.md$/i, ''), ...meta, body };
-    } catch (e) { return null; }
-  }));
-  return posts.filter(Boolean).sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+  const res = await fetch('/api/posts');
+  if (!res.ok) throw new Error(`posts HTTP ${res.status}`);
+  return (await res.json()).posts || [];
+}
+async function loadPost(slug) {
+  const r = await fetch(CONTENT_BASE + 'blog/' + encodeURIComponent(slug) + '.md');
+  if (!r.ok) return null;
+  const { meta, body } = parseFrontMatter(await r.text());
+  return meta.title ? { slug, ...meta, body } : null;
 }
 function postHref(p) { return p.link ? p.link : '/blog?post=' + encodeURIComponent(p.slug); }
 /* ───────────── Home view ───────────── */
-const EVENTS_URL = "https://raw.githubusercontent.com/canton-network-devs/Dev-events/refs/heads/main/events.json";
 const ARROW = `<svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M2 7h10M8 3l4 4-4 4"/></svg>`;
-const USE_CASES = [
- {
-  "group": "Institutional capital markets",
-  "items": [
-   {
-    "title": "Collateral management, mobility and financing",
-    "what": "Build collateral eligibility, optimization, margin-call and automated substitution workflows across tokenized Treasuries, bonds, MMFs and deposits. Enable collateral to be pledged, transferred, substituted and released across custodians and financial institutions for repo, securities lending and derivatives margin, with integration into existing custody and settlement infrastructure."
-   },
-   {
-    "title": "OTC derivatives lifecycle and margin management",
-    "what": "Automate trade confirmation, exposure calculation, collateral thresholds, variation and initial margin calls, dispute resolution and settlement across bilateral derivatives portfolios. Integrate ISDA/CSA terms, valuation data and eligible collateral to reduce reconciliation and manual margin operations."
-   },
-   {
-    "title": "Tokenized fund operations middleware",
-    "what": "This covers transfer agency, subscriptions and redemptions, 24/7 redemption into USDCx or USD1, and MMF units used as collateral."
-   },
-   {
-    "title": "Non-USD cash and FX PvP",
-    "what": "Almost all live cash on Canton is USD. EUR, GBP and JPY tokenized deposits or stablecoins, plus payment-versus-payment FX, would unlock cross-border repo properly."
-   },
-   {
-    "title": "Securities lending marketplace",
-    "what": "DTCC's July production event already included securities lending alongside collateral and repo. No dedicated app yet handles locate, borrow, recall, rebates and corporate-action passthrough on tokenized equities & Treasuries, On-chain asset servicing & Corporate actions infrastructure."
-   }
-  ]
- },
- {
-  "group": "Payments and treasury",
-  "items": [
-   {
-    "title": "Corporate treasury and private B2B payments",
-    "what": "Use cases include payroll, B2B payments & Remittances, invoice-to-settlement, and idle-cash sweeps into tokenized MMFs."
-   }
-  ]
- },
- {
-  "group": "Onchain markets and DeFi",
-  "items": [
-   {
-    "title": "Credit and risk primitives",
-    "what": "Lending needs liquidation engines, oracle-aware risk parameters, and rating-aware collateral haircuts for RWAs."
-   },
-   {
-    "title": "Prime brokerage and cross-venue margin",
-    "what": "A portfolio-margin layer could net exposures across spot, perps and loans, so a market maker posts collateral once."
-   },
-   {
-    "title": "Liquidity routing and aggregation",
-    "what": "Build a swap and route aggregator across Canton DEXs."
-   }
-  ]
- },
- {
-  "group": "Compliance, data and infrastructure",
-  "items": [
-   {
-    "title": "Reusable credentials, KYC and Travel Rule services",
-    "what": "This means a credential layer other apps can query instead of re-KYCing everyone. Bank caution about permissionless exposure is real."
-   },
-   {
-    "title": "Regulatory reporting, audit and accounting",
-    "what": "Build regulator and auditor views using selective disclosure, sub-ledger exports for fund admins, and PQS-backed reconciliation and tax reporting."
-   }
-  ]
- }
-];
 
 // On Home, an AI tool chip opens the Tooling view filtered to that tool.
 function handleToolChip(slug, name) {
@@ -1694,18 +1688,7 @@ document.addEventListener('click', e => {
 });
 
 /* Use cases → AI box */
-function renderUseCases() {
-  setHTML('uc-groups', USE_CASES.map(g => `
-    <div class="h-card uc-group">
-      <h3>${escapeHTML(g.group)}</h3>
-      ${g.items.map(u => `<div class="uc">
-        <strong>${escapeHTML(u.title)}</strong>
-        <p>${escapeHTML(u.what)}</p>
-        <button type="button" data-uc="${escapeHTML(u.title)}">Ask AI how to build it</button>
-      </div>`).join('')}
-    </div>`).join(''));
-}
-on('uc-groups', 'click', e => {
+on('uc-cards', 'click', e => {
   const b = e.target.closest('[data-uc]'); if (!b) return;
   const title = b.dataset.uc;
   promptSource = 'use case';
@@ -1838,51 +1821,41 @@ on('videos', 'click', e => {
   if (item && window.innerWidth < 1000) document.querySelector('#videos .player').scrollIntoView({ behavior: 'smooth', block: 'center' });
 });
 
-/* Events (Dev-events feed) and moments (home.json) */
-function parseLooseJSON(text) {
-  try { return JSON.parse(text); }
-  catch (e) { return JSON.parse(text.replace(/,\s*([\]}])/g, '$1')); } // tolerate trailing commas
+/* Latest event: newest one that has happened, from the Dev-events feed plus its Luma page (api/event.js) */
+function dayFmt(d, tz) {
+  const dt = new Date(d);
+  if (isNaN(dt)) return '';
+  try { return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: tz || undefined }); }
+  catch (e) { return dt.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }); }
 }
-async function homeEvents() {
-  let events = [];
+async function homeEvent() {
   try {
-    const res = await fetch(EVENTS_URL + '?nocache=' + Date.now());
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    events = (parseLooseJSON(await res.text()).events || []).filter(ev => ev && ev.title && ev.start);
-  } catch (e) { track('Load Error', { source: 'events', reason: e.message }); }
-  const now = Date.now();
-  const upcoming = events.filter(ev => new Date(ev.end || ev.start) >= now).sort((a, b) => new Date(a.start) - new Date(b.start));
-  const past = events.filter(ev => new Date(ev.end || ev.start) < now).sort((a, b) => new Date(b.start) - new Date(a.start));
-  const show = [...upcoming, ...past].slice(0, 3);
-  if (!show.length) return false;
-  setHTML('ev-list', show.map(ev => {
-    const isUp = new Date(ev.end || ev.start) >= now;
-    const date = new Date(ev.start).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric', timeZone: ev.timezone || undefined });
+    const res = await fetch('/api/event');
+    const data = await res.json();
+    const ev = data.event;
+    if (!res.ok || !ev) throw new Error(data.error || 'no event');
+    const card = $('ev-card');
+    card.href = ev.link || '#';
+    card.classList.toggle('noimg', !ev.image);
     const type = ev.type ? ev.type.charAt(0).toUpperCase() + ev.type.slice(1) : 'Event';
-    return `<a class="h-card ev" href="${escapeHTML(ev.link || '#')}" target="_blank" rel="noopener">
-      <div class="ev-top"><span class="route-from">${escapeHTML(ev.organizer || 'Canton')}</span><span class="st${isUp ? ' up' : ''}">${isUp ? 'Upcoming' : 'Past event'}</span></div>
-      <h3>${escapeHTML(ev.title)}</h3>
-      <dl><div><dt>Date</dt><dd>${date}</dd></div><div><dt>Location</dt><dd>${escapeHTML(ev.location || (ev.format === 'virtual' ? 'Online' : ''))}</dd></div><div><dt>Type</dt><dd>${escapeHTML(type)}</dd></div></dl>
-      <span class="route-go">${escapeHTML(isUp ? (ev.cta || 'Register') : 'View event')} ${ARROW}</span>
-    </a>`;
-  }).join(''));
-  return true;
+    const hosts = (ev.hosts || []).length ? `<div class="ev-hosts">Hosted by <b>${ev.hosts.map(escapeHTML).join(', ')}</b>${ev.guests ? ` · ${ev.guests} going` : ''}</div>` : (ev.guests ? `<div class="ev-hosts">${ev.guests} going</div>` : '');
+    card.innerHTML = `${ev.image ? `<div class="ev-img"><img src="${escapeHTML(ev.image)}" alt="" onerror="this.closest('.evc').classList.add('noimg');this.parentNode.remove()"></div>` : ''}
+      <div class="ev-body">
+        <div class="ev-top"><span class="route-from">${ev.past ? 'Latest event' : 'Next event'}</span><span class="st${ev.past ? '' : ' up'}">${ev.past ? 'Happened' : 'Upcoming'}</span></div>
+        <h3>${escapeHTML(ev.title)}</h3>
+        ${ev.description ? `<p class="ev-desc">${escapeHTML(ev.description)}</p>` : ''}
+        ${hosts}
+        <dl><div><dt>Date</dt><dd>${dayFmt(ev.start, ev.timezone)}</dd></div><div><dt>Location</dt><dd>${escapeHTML(ev.location || '')}</dd></div><div><dt>Type</dt><dd>${escapeHTML(type)}</dd></div></dl>
+        <span class="route-go">${ev.past ? 'See the event on Luma' : 'Register on Luma'} ${ARROW}</span>
+      </div>`;
+    $('events').hidden = false;
+  } catch (e) {
+    if (e.message !== 'no event') track('Load Error', { source: 'event', reason: e.message });
+  }
+  buildSectionPill();
 }
-let MOMENTS = [], momentAt = 0;
-function renderMoment() {
-  const m = MOMENTS[momentAt]; if (!m) return;
-  const el = $('moment');
-  el.innerHTML = `<img src="${escapeHTML(m.image)}" alt="${escapeHTML(m.alt || m.title || '')}">
-    ${MOMENTS.length > 1 ? `<div class="moment-nav"><button type="button" data-mv="-1" aria-label="Previous photo">‹</button><button type="button" data-mv="1" aria-label="Next photo">›</button></div>` : ''}
-    <div class="moment-card"><h3>${escapeHTML(m.title || '')}</h3>${m.caption ? `<p>${escapeHTML(m.caption)}</p>` : ''}${m.link ? `<a class="route-go" style="margin-top:10px" href="${escapeHTML(m.link)}" target="_blank" rel="noopener">See more ${ARROW}</a>` : ''}</div>`;
-}
-on('moment', 'click', e => {
-  const b = e.target.closest('[data-mv]'); if (!b) return;
-  momentAt = (momentAt + +b.dataset.mv + MOMENTS.length) % MOMENTS.length;
-  renderMoment();
-});
 
-/* Editable content on GitHub: home.json and blog posts */
+/* Editable content in /content: home.json and blog posts */
 async function homeReads() {
   try {
     const posts = (await loadPosts()).slice(0, 3);
@@ -1911,14 +1884,6 @@ async function homeContent() {
   if (graphics.length) {
     setHTML('graphics-list', graphics.map(g => `<a class="h-card graphic" href="${escapeHTML(contentURL(g.link || g.image))}" target="_blank" rel="noopener"><img src="${escapeHTML(contentURL(g.image))}" alt="${escapeHTML(g.alt || g.title || '')}" loading="lazy"><span>${escapeHTML(g.title || '')}</span></a>`).join(''));
     $('graphics').hidden = false;
-  }
-  MOMENTS = (Array.isArray(data.moments) ? data.moments : []).filter(m => m && m.image).map(m => ({ ...m, image: contentURL(m.image) }));
-  const hasEvents = await homeEvents();
-  if (MOMENTS.length) { $('moment').hidden = false; renderMoment(); }
-  else $('events-grid').classList.add('solo');
-  if (hasEvents || MOMENTS.length) {
-    $('events').hidden = false;
-    if (!hasEvents) $('ev-list').remove();
   }
   buildSectionPill();
 }
@@ -1979,9 +1944,8 @@ async function loadToolsHome() {
 }
 function initHome() {
   renderTerm();
-  renderUseCases();
   buildSectionPill();
-  [loadToolsHome, homeCIPs, homeDevFund, homeReads, homeVideos, homeContent].forEach(fn => {
+  [loadToolsHome, homeCIPs, homeDevFund, homeReads, homeVideos, homeContent, homeEvent].forEach(fn => {
     try { fn(); } catch (e) { console.error(`[devhub] ${fn.name} failed:`, e); }
   });
 }
