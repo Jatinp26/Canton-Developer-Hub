@@ -6,7 +6,14 @@
       "maker": "FTP Tech",
       "desc": "The open-source facilitator for the x402 payment protocol on Canton Network",
       "link": "https://github.com/FTP-Tech-LLC/x402-canton-facilitator"
-    }
+    },
+    {
+      "kind": "App",
+      "name": "Temple",
+      "maker": "Temple Digital Group",
+      "desc": "Private and compliant financial market infrastructure for the world's institutions on the Canton Network",
+      "link": "https://t.co/1fg6Ep4NyK"
+    }    
   ],
   "infographics": []
 }
