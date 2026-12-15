@@ -444,13 +444,42 @@ html { background: var(--bg); color-scheme: dark; }
 body { background: transparent; color: var(--text); }
 ::selection { background: rgba(135,92,255,.35); color: var(--white); }
 :focus-visible { outline: 2px solid var(--yellow); outline-offset: 3px; }
-.page-glow { position: fixed; inset: 0; z-index: -2; pointer-events: none;
+.bg { position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
-    radial-gradient(60vw 50vw at 12% -8%, rgba(135,92,255,.22), transparent 62%),
-    radial-gradient(50vw 40vw at 92% 6%, rgba(213,165,227,.10), transparent 60%),
-    radial-gradient(70vw 50vw at 50% 110%, rgba(135,92,255,.12), transparent 65%),
+    radial-gradient(60vw 50vw at 12% -8%, rgba(135,92,255,.30), transparent 62%),
+    radial-gradient(50vw 40vw at 92% 6%, rgba(213,165,227,.16), transparent 60%),
+    radial-gradient(70vw 50vw at 50% 110%, rgba(135,92,255,.18), transparent 65%),
+    radial-gradient(40vw 30vw at 70% 42%, rgba(243,255,151,.05), transparent 70%),
     linear-gradient(180deg, #08060E 0%, #07060B 45%, #0A0713 100%); }
-#starfield { position: fixed; inset: 0; z-index: -1; pointer-events: none; display: block; }
+.drift { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+  background-image: linear-gradient(rgba(213,165,227,.05) 1px, transparent 1px), linear-gradient(90deg, rgba(213,165,227,.05) 1px, transparent 1px);
+  background-size: 72px 72px; background-position: center top;
+  -webkit-mask-image: radial-gradient(85% 75% at 50% 40%, #000 30%, transparent 85%); mask-image: radial-gradient(85% 75% at 50% 40%, #000 30%, transparent 85%); }
+.drift i { position: absolute; display: block; opacity: 0; will-change: transform, opacity; animation: drift var(--d, 18s) linear infinite; animation-delay: var(--t, 0s); }
+.streak { width: 120px; height: 1.5px; border-radius: 2px; background: linear-gradient(90deg, transparent, rgba(243,255,151,.55)); --r: -32deg; }
+.streak.p { background: linear-gradient(90deg, transparent, rgba(135,92,255,.7)); }
+.sq { width: 12px; height: 12px; border: 1px solid rgba(213,165,227,.45); border-radius: 2px; --r: 45deg; }
+.sq.y { border-color: rgba(243,255,151,.5); }
+@keyframes drift {
+  0%   { opacity: 0; transform: translate3d(0, 0, 0) rotate(var(--r)); }
+  15%  { opacity: var(--o, .7); }
+  85%  { opacity: var(--o, .7); }
+  100% { opacity: 0; transform: translate3d(var(--x, 220px), var(--y, -140px), 0) rotate(var(--r)); }
+}
+.s1 { left: 6%;  top: 70%; --d: 16s; --t: -2s; }
+.s2 { left: 18%; top: 30%; --d: 21s; --t: -9s; --o: .6; }
+.s3 { left: 70%; top: 78%; --d: 18s; --t: -5s; }
+.s4 { left: 80%; top: 38%; --d: 24s; --t: -14s; --o: .6; }
+.s5 { left: 42%; top: 88%; --d: 20s; --t: -11s; --o: .5; }
+.s6 { left: 58%; top: 12%; --d: 26s; --t: -3s; --o: .45; }
+.s7 { left: 2%;  top: 22%; --d: 22s; --t: -17s; --o: .5; }
+.q1 { left: 12%; top: 48%; --d: 28s; --t: -6s;  --x: 60px;  --y: -90px; --o: .6; }
+.q2 { left: 86%; top: 62%; --d: 30s; --t: -12s; --x: -70px; --y: -80px; }
+.q3 { left: 30%; top: 16%; --d: 26s; --t: -20s; --x: 50px;  --y: 70px;  --o: .5; }
+.q4 { left: 74%; top: 20%; --d: 32s; --t: -4s;  --x: -40px; --y: 90px;  --o: .5; }
+.q5 { left: 8%;  top: 84%; --d: 27s; --t: -15s; --x: 80px;  --y: -60px; }
+.q6 { left: 92%; top: 86%; --d: 29s; --t: -9s;  --x: -60px; --y: -100px; --o: .5; }
+@media (max-width: 600px) { .drift i:nth-child(n+5):not(.sq) { display: none; } }
 .disclaimer-bar { background: rgba(7,6,11,.92); border-bottom: 1px solid var(--line); }
 .disclaimer-bar-text { color: var(--dim); }
 .disclaimer-bar-text strong { color: var(--body); }
@@ -606,8 +635,12 @@ body { background: transparent; color: var(--text); }
 </script>
 </head>
 <body>
-<div class="page-glow" aria-hidden="true"></div>
-<canvas id="starfield" aria-hidden="true"></canvas>
+<div class="bg" aria-hidden="true"></div>
+<div class="drift" aria-hidden="true">
+  <i class="streak s1"></i><i class="streak s2 p"></i><i class="streak s3"></i><i class="streak s4 p"></i>
+  <i class="streak s5"></i><i class="streak s6 p"></i><i class="streak s7"></i>
+  <i class="sq q1"></i><i class="sq q2 y"></i><i class="sq q3"></i><i class="sq q4"></i><i class="sq q5 y"></i><i class="sq q6"></i>
+</div>
 <div class="disclaimer-bar" id="disclaimer-bar">
   <div class="disclaimer-bar-inner">
     <svg class="disclaimer-bar-icon" viewBox="0 0 16 16" fill="none" stroke="rgba(255,255,252,0.55)" stroke-width="1.5">
@@ -1370,7 +1403,6 @@ document.addEventListener('click', e => {
   }, 100);
 })();
 </script>
-<script src="starfield.js" defer></script>
 <script defer src="/_vercel/insights/script.js"></script>
 </body>
 </html>
